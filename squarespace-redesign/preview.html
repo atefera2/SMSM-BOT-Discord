@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMSM website redesign</title>
+<meta name="claude:search" content="A concept redesign of a Coptic Orthodox church website in crimson red and gold, with a minimal, Apple-style layout. It has a frosted sticky navigation bar, a church illustration that scales as you scroll, a statement whose words light up as you scroll, service times, clergy, a swipeable parish-life carousel, a festival band and a giving section. Also called a website mockup, landing page or church homepage prototype.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --red:#8f1d24;--red-deep:#6b1117;--red-ink:#5a0e13;
+  --gold:#c9a24f;--gold-hi:#e8cf8f;--gold-lo:#a8823a;
+  --bg:light-dark(#fbfbfd,#000);
+  --alt:light-dark(#f5f1e8,#111);
+  --card:light-dark(#fff,#1c1c1e);
+  --ink:light-dark(#1d1d1f,#f5f5f7);
+  --muted:light-dark(#6e6e73,#a1a1a6);
+  --line:light-dark(#d2d2d7,#38383a);
+  --link:light-dark(#8f1d24,#e8a0a5);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.06}
+h2{font-size:clamp(32px,4.8vw,52px)}
+h3{font-size:21px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:max(22px,env(safe-area-inset-left,0px))}
+.band{padding-block:clamp(72px,11vw,140px)}
+.lede{font-size:clamp(19px,2.1vw,24px);line-height:1.4;color:var(--muted);max-width:34em}
+.more{font-size:17px;display:inline-flex;gap:.25em;align-items:center}
+.more::after{content:"›";font-size:1.25em;line-height:1;transition:transform .4s var(--ease)}
+.more:hover{text-decoration:none}.more:hover::after{transform:translateX(3px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:980px;font:500 17px/1 var(--sans);border:0;cursor:pointer;transition:transform .35s var(--ease),background-color .35s,box-shadow .35s;text-decoration:none}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.gold{background:var(--gold);color:#2a0709}
+.btn.gold:hover{background:var(--gold-hi)}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#a3242c}
+.btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:52px;color:#fff;background:rgba(107,17,23,.55);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);transition:background-color .5s var(--ease),color .5s var(--ease),box-shadow .5s}
+.nav.solid{background:color-mix(in srgb,var(--bg) 74%,transparent);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;font-weight:600;font-size:16px;letter-spacing:-.01em;margin-right:auto}
+.brand:hover{text-decoration:none}
+.brand svg{width:22px;height:22px;color:var(--gold)}
+.links{display:flex;gap:26px}
+.links a{color:inherit;font-size:13.5px;opacity:.85;transition:opacity .3s}
+.links a:hover{opacity:1;text-decoration:none}
+.nav .btn{min-height:32px;padding:0 14px;font-size:13.5px}
+.menu{display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;color:inherit;cursor:pointer;position:relative}
+.menu i{position:absolute;left:13px;width:18px;height:1.5px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
+.menu i:first-child{top:18px}.menu i:last-child{top:25px}
+.open .menu i:first-child{top:21.5px;transform:rotate(45deg)}
+.open .menu i:last-child{top:21.5px;transform:rotate(-45deg)}
+.sheet{position:fixed;inset:52px 0 0;z-index:49;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding:24px 28px;visibility:hidden;opacity:0;transition:opacity .45s var(--ease),visibility 0s .45s}
+.sheet a{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--ink);padding:10px 0;opacity:0;transform:translateY(-8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.open .sheet{visibility:visible;opacity:1;transition:opacity .45s var(--ease)}
+.open .sheet a{opacity:1;transform:none}
+.open .sheet a:nth-child(2){transition-delay:.04s}.open .sheet a:nth-child(3){transition-delay:.08s}.open .sheet a:nth-child(4){transition-delay:.12s}.open .sheet a:nth-child(5){transition-delay:.16s}.open .sheet a:nth-child(6){transition-delay:.2s}
+@media(max-width:820px){.links,.nav .btn{display:none}.menu{display:block}}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,var(--red-deep) 0%,var(--red) 70%);color:#fff;text-align:center;padding-top:clamp(108px,15vh,150px);overflow:hidden}
+.hero .copy{position:relative;z-index:2;will-change:transform,opacity}
+.where{font-size:clamp(15px,1.6vw,19px);color:var(--gold-hi);font-weight:500;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6vw,66px);max-width:16ch;margin-inline:auto}
+.hero .sub{font-size:clamp(18px,2vw,22px);line-height:1.4;opacity:.82;max-width:30em;margin:18px auto 0}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
+.stage{position:relative;margin:clamp(28px,5vh,56px) auto 0;width:min(820px,100%);will-change:transform}
+.stage svg{width:100%;height:auto;overflow:visible}
+
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:start}
+.big{display:flex;align-items:baseline;gap:10px;margin:34px 0 8px;color:var(--link)}
+.big b{font-size:clamp(76px,12vw,128px);font-weight:600;letter-spacing:-.045em;line-height:.9}
+.big span{font-size:clamp(22px,3vw,32px);font-weight:600}
+.times{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.times li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.times span:last-child{color:var(--muted);text-align:right}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.card{background:var(--card);border-radius:28px;padding:clamp(26px,3.5vw,40px);box-shadow:0 2px 8px rgba(0,0,0,.04),0 20px 50px -20px rgba(60,10,14,.18);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 8px rgba(0,0,0,.05),0 30px 60px -24px rgba(60,10,14,.28)}
+.card address{font-style:normal;font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.25;margin:10px 0 22px}
+.card .k{font-size:15px;color:var(--muted)}
+.card .btn{margin-right:14px}
+
+/* statement */
+.say{background:#000;color:#f5f5f7}
+.say p{font-size:clamp(30px,4.6vw,56px);font-weight:600;letter-spacing:-.025em;line-height:1.12;max-width:20ch}
+.say p span{transition:opacity .35s linear}
+.js .say p span{opacity:.24}
+.js .say p span.lit{opacity:1}
+.say p span.g{color:var(--gold)}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.year{font-size:clamp(96px,17vw,200px);font-weight:600;letter-spacing:-.06em;line-height:.85;background:linear-gradient(160deg,var(--gold-hi),var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.story .lede{margin:20px 0 22px}
+.priest{display:flex;gap:22px;align-items:center;margin-top:clamp(56px,8vw,96px);padding-top:36px;border-top:1px solid var(--line)}
+.mono{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--gold-hi),var(--gold-lo));color:var(--red-ink);font-weight:700;font-size:26px;letter-spacing:-.02em}
+.priest p{color:var(--muted);margin-top:4px}
+
+/* parish life */
+.life{background:var(--alt)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);font-size:22px;cursor:pointer;transition:background-color .3s,transform .3s var(--ease)}
+.arrows button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+.arrows button:active{transform:scale(.92)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(22px,calc((100vw - 1120px)/2 + 22px));padding:36px max(22px,calc((100vw - 1120px)/2 + 22px)) 12px;scrollbar-width:none;outline:none}
+.rail::-webkit-scrollbar{display:none}
+.tile{flex:0 0 clamp(260px,30vw,340px);scroll-snap-align:start;border-radius:28px;overflow:hidden;background:var(--red);color:#fff;display:flex;flex-direction:column;min-height:430px;transition:transform .6s var(--ease)}
+.tile:hover{transform:scale(1.015)}
+.tile .t{padding:28px 28px 0}
+.tile .t small{display:block;font-size:15px;font-weight:500;color:var(--gold-hi);margin-bottom:6px}
+.tile h3{font-size:26px;letter-spacing:-.02em}
+.tile p{opacity:.8;margin-top:10px;font-size:16px}
+.tile svg{margin-top:auto;width:100%;height:190px}
+.tile:nth-child(2){background:#2b2b2e}
+.tile:nth-child(3){background:var(--red-deep)}
+.tile:nth-child(4){background:var(--gold);color:var(--red-ink)}
+.tile:nth-child(4) .t small{color:var(--red)}
+.life .note{padding-inline:max(22px,calc((100vw - 1120px)/2 + 22px))}
+
+/* festival */
+.fest{background:var(--gold);color:var(--red-ink)}
+.fest .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.fest .lede{color:#4a1a0f;opacity:.85;margin-top:18px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.days div{background:rgba(255,255,255,.35);border-radius:20px;padding:18px}
+.days b{display:block;font-size:20px;letter-spacing:-.01em}
+.days span{font-size:15px}
+.menu-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.menu-list li{background:var(--red-ink);color:#f7e7c4;border-radius:980px;padding:9px 16px;font-size:15px;font-weight:500;transition:transform .4s var(--ease)}
+.menu-list li:hover{transform:translateY(-2px)}
+.fest h3{margin-bottom:16px}
+
+/* give */
+.give{text-align:center}
+.give .lede{margin:18px auto 30px}
+
+/* footer */
+footer{background:var(--red-ink);color:rgba(255,255,255,.78);font-size:14px;padding-block:56px 40px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer b{color:#fff;font-size:15px;display:block;margin-bottom:10px;font-weight:600}
+footer a{color:rgba(255,255,255,.78);display:block;padding:3px 0}
+footer a:hover{color:#fff}
+footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:rgba(255,255,255,.55)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+  .visit,.story,.fest .grid{grid-template-columns:minmax(0,1fr)}
+  footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  footer .cols>div:first-child{grid-column:1/-1}
+}
+@media(max-width:460px){.days{grid-template-columns:minmax(0,1fr)}.tile{min-height:400px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .js .say p span{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="St. Mary &amp; St. Moses, home">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2h4v4.2l2.2-1.6 1.2 1.6L14 8.6V10h1.4l2.4-3.4 1.6 1.2L17.8 10H22v4h-4.2l1.6 2.2-1.6 1.2L15.4 14H14v1.4l3.4 2.4-1.2 1.6-2.2-1.6V22h-4v-4.2l-2.2 1.6-1.2-1.6L10 15.4V14H8.6l-2.4 3.4-1.6-1.2L6.2 14H2v-4h4.2L4.6 7.8l1.6-1.2L8.6 10H10V8.6L6.6 6.2l1.2-1.6L10 6.2z"/></svg>
+      St. Mary &amp; St. Moses
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#visit">Visit</a><a href="#story">Our story</a><a href="#life">Parish life</a><a href="#festival">Festival</a><a href="#give">Give</a>
+    </nav>
+    <a class="btn red" href="#visit">Plan a visit</a>
+    <button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+  </div>
+  <div class="sheet" id="sheet">
+    <a href="#visit">Visit</a><a href="#story">Our story</a><a href="#life">Parish life</a><a href="#festival">Festival</a><a href="#give">Give</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="wrap copy" id="copy">
+    <p class="where">Coptic Orthodox Church · North Tonawanda, NY</p>
+    <h1>One family in the Coptic Orthodox faith.</h1>
+    <p class="sub">An Oriental Orthodox parish on Wheatfield Street. Everyone is welcome at the Divine Liturgy.</p>
+    <div class="cta">
+      <a class="btn gold" href="#visit">Plan a visit</a>
+      <a class="btn ghost" href="#story">Our story</a>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 820 470" role="img" aria-label="Illustration of a Coptic church with a gold dome, two bell towers and lit windows">
+      <defs>
+        <radialGradient id="halo" cx="50%" cy="38%" r="50%"><stop offset="0" stop-color="#f3d99a" stop-opacity=".55"/><stop offset=".55" stop-color="#e0b860" stop-opacity=".12"/><stop offset="1" stop-color="#e0b860" stop-opacity="0"/></radialGradient>
+        <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dca3"/><stop offset="1" stop-color="#b48a3c"/></linearGradient>
+        <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf4e6"/><stop offset="1" stop-color="#eadcc0"/></linearGradient>
+        <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a6"/><stop offset="1" stop-color="#f0b44c"/></linearGradient>
+        <clipPath id="cd"><path d="M322 186A78 94 0 0 1 498 186Z"/></clipPath>
+        <clipPath id="ctl"><path d="M168 176A42 50 0 0 1 252 176Z"/></clipPath>
+        <clipPath id="ctr"><path d="M568 176A42 50 0 0 1 652 176Z"/></clipPath>
+        <g id="cross"><rect x="-4" y="-26" width="8" height="52" rx="2"/><rect x="-16" y="-14" width="32" height="8" rx="2"/><circle cx="0" cy="-28" r="4.5"/><circle cx="-18" cy="-10" r="4.5"/><circle cx="18" cy="-10" r="4.5"/></g>
+      </defs>
+      <circle cx="410" cy="190" r="300" fill="url(#halo)"/>
+      <!-- far trees -->
+      <path d="M0 470V380q40-40 80-6q30-34 70-8q40-30 80 4V470zM600 470V376q36-36 76-4q34-30 74 2q36-28 70 4V470z" fill="#a6333b" opacity=".55"/>
+      <!-- cast shadow -->
+      <path d="M652 446L790 446L742 420L640 420Z" fill="#3b070b" opacity=".35"/>
+      <!-- towers -->
+      <rect x="170" y="176" width="80" height="270" fill="url(#stone)"/>
+      <rect x="210" y="176" width="40" height="270" fill="#7a5a3a" opacity=".16"/>
+      <rect x="570" y="176" width="80" height="270" fill="url(#stone)"/>
+      <rect x="610" y="176" width="40" height="270" fill="#7a5a3a" opacity=".16"/>
+      <rect x="164" y="170" width="92" height="10" rx="2" fill="#efe2c6"/>
+      <rect x="564" y="170" width="92" height="10" rx="2" fill="#efe2c6"/>
+      <path d="M168 176A42 50 0 0 1 252 176Z" fill="url(#dome)"/>
+      <rect x="210" y="120" width="50" height="60" fill="#7a4f16" opacity=".22" clip-path="url(#ctl)"/>
+      <path d="M568 176A42 50 0 0 1 652 176Z" fill="url(#dome)"/>
+      <rect x="610" y="120" width="50" height="60" fill="#7a4f16" opacity=".22" clip-path="url(#ctr)"/>
+      <use href="#cross" x="210" y="100" fill="#f0d488"/>
+      <use href="#cross" x="610" y="100" fill="#f0d488"/>
+      <!-- tower windows -->
+      <path d="M200 290V250a10 10 0 0 1 20 0V290Z" fill="url(#glow)"/>
+      <path d="M600 290V250a10 10 0 0 1 20 0V290Z" fill="url(#glow)"/>
+      <circle cx="210" cy="212" r="9" fill="#6b1117" opacity=".55"/>
+      <circle cx="610" cy="212" r="9" fill="#6b1117" opacity=".55"/>
+      <!-- nave -->
+      <rect x="250" y="232" width="320" height="214" fill="url(#stone)"/>
+      <rect x="410" y="232" width="160" height="214" fill="#7a5a3a" opacity=".13"/>
+      <rect x="244" y="224" width="332" height="12" rx="2" fill="#efe2c6"/>
+      <!-- drum + dome -->
+      <rect x="338" y="182" width="144" height="44" fill="url(#stone)"/>
+      <rect x="410" y="182" width="72" height="44" fill="#7a5a3a" opacity=".14"/>
+      <g fill="#6b1117" opacity=".5"><rect x="356" y="192" width="10" height="24" rx="5"/><rect x="384" y="192" width="10" height="24" rx="5"/><rect x="426" y="192" width="10" height="24" rx="5"/><rect x="454" y="192" width="10" height="24" rx="5"/></g>
+      <path d="M322 186A78 94 0 0 1 498 186Z" fill="url(#dome)"/>
+      <rect x="410" y="80" width="100" height="110" fill="#7a4f16" opacity=".22" clip-path="url(#cd)"/>
+      <path d="M352 150q20-40 58-56" stroke="#fff6d8" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+      <use href="#cross" x="410" y="62" fill="#f0d488"/>
+      <!-- rose window -->
+      <circle cx="410" cy="292" r="28" fill="url(#glow)"/>
+      <circle cx="410" cy="292" r="28" fill="none" stroke="#c9a24f" stroke-width="4"/>
+      <use href="#cross" x="410" y="296" fill="#8f1d24" transform="translate(410 296) scale(.55) translate(-410 -296)"/>
+      <!-- side windows -->
+      <path d="M290 372V326a14 14 0 0 1 28 0V372Z" fill="url(#glow)"/>
+      <path d="M502 372V326a14 14 0 0 1 28 0V372Z" fill="url(#glow)"/>
+      <!-- door -->
+      <path d="M372 446V376a38 38 0 0 1 76 0V446Z" fill="#5a0e13"/>
+      <path d="M380 446V378a30 30 0 0 1 60 0V446Z" fill="url(#glow)" opacity=".92"/>
+      <rect x="408.5" y="350" width="3" height="96" fill="#8a5a1c" opacity=".5"/>
+      <!-- steps + ground -->
+      <rect x="354" y="446" width="112" height="8" fill="#efe2c6"/>
+      <rect x="0" y="452" width="820" height="18" fill="#5a0e13"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="visit">
+  <div class="wrap visit">
+    <div>
+      <h2 class="rv">Join us for the Divine Liturgy.</h2>
+      <div class="big rv" style="--d:.08s"><b>8:30</b><span>AM</span></div>
+      <p class="lede rv" style="--d:.14s">The liturgy begins at 8:30 in the morning. Come as you are, and stay for fellowship after.</p>
+      <ul class="times rv" style="--d:.2s" id="times"></ul>
+      <p class="note">Only the 8:30 AM liturgy time comes from the current site. The other rows are placeholders to replace with the parish's real schedule.</p>
+    </div>
+    <aside class="card rv" style="--d:.12s">
+      <p class="k">Find us</p>
+      <address>350 Wheatfield Street<br>North Tonawanda, NY 14120</address>
+      <a class="btn red" href="https://maps.google.com/?q=350+Wheatfield+St,+North+Tonawanda,+NY+14120">Get directions</a>
+      <a class="more" href="#story">First time?</a>
+    </aside>
+  </div>
+</section>
+
+<section class="say band" aria-label="About the parish">
+  <div class="wrap"><p id="say">A handful of families. One building on Wheatfield Street. More than twenty years of prayer, service and feasting, <span class="g">coming together under the Coptic Orthodox faith as one family.</span></p></div>
+</section>
+
+<section class="band" id="story">
+  <div class="wrap">
+    <div class="story">
+      <div class="year rv" aria-hidden="true">2003</div>
+      <div>
+        <h2 class="rv">Founded by a handful of families.</h2>
+        <p class="lede rv" style="--d:.08s">In the summer of 2003, a few families acquired the church building on Wheatfield Street under the guidance of His Grace Bishop David. The parish has grown from there.</p>
+        <a class="more rv" style="--d:.14s" href="https://www.stmarystmoses.com/who-we-are">Read the full history</a>
+      </div>
+    </div>
+    <div class="priest rv">
+      <div class="mono" aria-hidden="true">MI</div>
+      <div>
+        <h3>Fr. Mark Iskander</h3>
+        <p>Parish priest · Coptic Orthodox Diocese of New York and New England</p>
+        <a class="more" href="https://stmarystmoses.com/the-coptic-diocese-of-ny-ne">Meet our priest</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band life" id="life" style="padding-bottom:clamp(56px,8vw,100px)">
+  <div class="wrap head">
+    <h2 class="rv">Parish life.</h2>
+    <div class="arrows"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Parish life, swipe for more"></div>
+  <p class="note">Card descriptions are placeholders. Swap in the parish's own ministries and photos.</p>
+</section>
+
+<section class="band fest" id="festival">
+  <div class="wrap grid">
+    <div>
+      <h2 class="rv">The SMSM Egyptian Festival.</h2>
+      <p class="lede rv" style="--d:.08s">Every summer the parish opens its doors for a weekend of Egyptian food, music and family, right here at 350 Wheatfield Street.</p>
+      <div class="days rv" style="--d:.14s">
+        <div><b>Friday</b><span>3 – 9 PM</span></div>
+        <div><b>Saturday</b><span>11 AM – 9 PM</span></div>
+        <div><b>Sunday</b><span>12 – 8 PM</span></div>
+      </div>
+    </div>
+    <div class="rv" style="--d:.1s">
+      <h3>On the menu</h3>
+      <ul class="menu-list" id="dishes"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band give" id="give">
+  <div class="wrap">
+    <h2 class="rv">Support the parish.</h2>
+    <p class="lede rv" style="--d:.08s">Your gifts sustain the liturgy, the youth and the building that holds them.</p>
+    <div class="rv" style="--d:.14s"><a class="btn red" href="https://stmarystmoses.com/campaigns">Give online</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>St. Mary &amp; St. Moses Coptic Orthodox Church</b>350 Wheatfield Street<br>North Tonawanda, NY 14120</div>
+      <div><b>Visit</b><a href="#visit">Service times</a><a href="https://maps.google.com/?q=350+Wheatfield+St,+North+Tonawanda,+NY+14120">Directions</a><a href="#festival">Festival</a></div>
+      <div><b>About</b><a href="https://www.stmarystmoses.com/who-we-are">Our history</a><a href="https://stmarystmoses.com/the-coptic-diocese-of-ny-ne">Our priest</a><a href="https://stmarystmoses.com/campaigns">Give</a></div>
+    </div>
+    <p class="fine">Concept redesign preview, built to apply to the parish's existing Squarespace site.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  const times = [
+    ['Divine Liturgy', 'Sunday · 8:30 AM'],
+    ['Sunday School', 'After liturgy'],
+    ['Vespers & Midnight Praises', 'Saturday · 6:00 PM'],
+    ['Bible study', 'Wednesday · 7:00 PM']
+  ];
+  $('times').innerHTML = times.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('');
+
+  const dishes = ['Koushary','Moussaka','Mac bechamel','Grape leaves','Shawarma','Kofta','Tawook','Falafel','Hawawshi','Ful medames','Hummus','Baba ganoush','Baklava','Konafa','Basbosa','Karkade','Sobia'];
+  $('dishes').innerHTML = dishes.map(d => `<li>${d}</li>`).join('');
+
+  const art = {
+    candle: '<svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="186" rx="120" ry="10" fill="#000" opacity=".18"/><path d="M150 40c-14 18-16 34 0 46 16-12 14-28 0-46z" fill="#ffd77a"/><path d="M150 56c-6 9-6 18 0 24 6-6 6-15 0-24z" fill="#fff3c9"/><rect x="134" y="90" width="32" height="96" rx="4" fill="#f6ecd6"/><rect x="150" y="90" width="16" height="96" fill="#000" opacity=".1"/><rect x="104" y="176" width="92" height="10" rx="4" fill="#c9a24f"/></svg>',
+    book: '<svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="184" rx="130" ry="10" fill="#000" opacity=".25"/><path d="M40 70q55-20 110 6v104q-55-24-110-6z" fill="#f6ecd6"/><path d="M260 70q-55-20-110 6v104q55-24 110-6z" fill="#e3d4b4"/><path d="M150 76v104" stroke="#c9a24f" stroke-width="3"/><g stroke="#b9a684" stroke-width="3" stroke-linecap="round"><path d="M64 96q36-10 70 2M64 116q36-10 70 2M64 136q36-10 70 2M166 98q34-12 70-2M166 118q34-12 70-2"/></g><path d="M196 126h12v-12h8v12h12v8h-12v18h-8v-18h-12z" fill="#c9a24f"/></svg>',
+    bread: '<svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="182" rx="118" ry="11" fill="#000" opacity=".22"/><ellipse cx="150" cy="128" rx="104" ry="52" fill="#c98a45"/><ellipse cx="150" cy="120" rx="98" ry="44" fill="#e3ad62"/><ellipse cx="170" cy="126" rx="70" ry="34" fill="#000" opacity=".06"/><g fill="#a86b2c"><rect x="144" y="94" width="12" height="52" rx="3"/><rect x="124" y="114" width="52" height="12" rx="3"/></g><g fill="#b97a37"><circle cx="110" cy="108" r="5"/><circle cx="190" cy="108" r="5"/><circle cx="110" cy="134" r="5"/><circle cx="190" cy="134" r="5"/><circle cx="150" cy="84" r="4"/><circle cx="150" cy="156" r="4"/></g></svg>',
+    lantern: '<svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="184" rx="80" ry="8" fill="#5a0e13" opacity=".25"/><path d="M150 10v18" stroke="#5a0e13" stroke-width="4"/><path d="M126 40h48l-8-12h-32z" fill="#8f1d24"/><path d="M118 40h64l14 40-14 70h-64l-14-70z" fill="#6b1117"/><path d="M126 50h48l10 30-10 60h-48l-10-60z" fill="#ffd77a"/><path d="M150 50h24l10 30-10 60h-24z" fill="#f0b44c"/><path d="M150 60v76M120 80h60" stroke="#8f1d24" stroke-width="4"/><path d="M118 150h64l-8 22h-48z" fill="#8f1d24"/></svg>'
+  };
+  const tiles = [
+    ['Worship', 'The Divine Liturgy', 'Liturgy, Vespers and the feasts of the Coptic calendar.', 'candle'],
+    ['Learn', 'Sunday School', 'Classes for every age, rooted in Scripture and the saints.', 'book'],
+    ['Serve', 'Service ministries', 'Caring for one another and for our neighbors in Niagara County.', 'bread'],
+    ['Celebrate', 'Egyptian Festival', 'A summer weekend of food, music and family.', 'lantern']
+  ];
+  $('rail').innerHTML = tiles.map(([s, h, p, a]) => `<article class="tile rv"><div class="t"><small>${s}</small><h3>${h}</h3><p>${p}</p></div>${art[a]}</article>`).join('');
+
+  const rail = $('rail');
+  const step = d => rail.scrollBy({left: d * (rail.querySelector('.tile').offsetWidth + 20), behavior: reduce ? 'auto' : 'smooth'});
+  $('prev').addEventListener('click', () => step(-1));
+  $('next').addEventListener('click', () => step(1));
+  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+  const nav = $('nav'), menu = $('menu');
+  const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $('sheet').addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
+
+  const say = $('say');
+  const words = [];
+  const split = (text, gold) => {
+    const frag = document.createDocumentFragment();
+    text.split(/(\s+)/).forEach(t => {
+      if (!t.trim()) { frag.append(t); return; }
+      const s = document.createElement('span');
+      s.textContent = t;
+      if (gold) s.className = 'g';
+      words.push(s);
+      frag.append(s);
+    });
+    return frag;
+  };
+  [...say.childNodes].forEach(n => n.replaceWith(split(n.textContent, n.nodeType === 1)));
+
+  const hero = $('hero'), copy = $('copy'), stage = $('stage');
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight, h = hero.offsetHeight;
+    nav.classList.toggle('solid', y > h - 90);
+    if (reduce) return;
+    const p = Math.min(Math.max(y / h, 0), 1);
+    stage.style.transform = `translateY(${-p * 50}px) scale(${1 + p * 0.1})`;
+    copy.style.transform = `translateY(${-p * 60}px)`;
+    copy.style.opacity = String(Math.max(1 - p * 1.6, 0));
+    const r = say.getBoundingClientRect();
+    const q = Math.min(Math.max((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0), 1);
+    const n = Math.round(q * words.length);
+    words.forEach((w, i) => w.classList.toggle('lit', i < n));
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, {passive: true});
+  addEventListener('resize', onScroll);
+  frame();
+
+  const items = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('in'));
+    words.forEach(w => w.classList.add('lit'));
+  } else {
+    const revealer = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
+    }), {rootMargin: '0px 0px -8% 0px', threshold: 0.12});
+    document.querySelectorAll('.rail .tile').forEach((t, i) => t.style.setProperty('--d', (i * 0.08) + 's'));
+    items.forEach(el => revealer.observe(el));
+  }
+}
+</script>
+</body>
+</html>
