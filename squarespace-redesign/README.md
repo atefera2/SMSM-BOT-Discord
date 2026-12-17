@@ -4,6 +4,7 @@ A minimal, clean redesign of the parish's Squarespace site. It uses the photos a
 
 | File | What it is | Where it goes |
 |---|---|---|
+| `install-kit/index.html` | **Start here.** Click-by-click install guide with copy buttons for the code and download buttons for the files | Open it in a browser next to Squarespace |
 | `preview/` | The finished look, every page, with motion. Built from the live site's own text and photos. | Nowhere. It's the blueprint. |
 | `smsm-custom.css` | Site-wide styling: type, buttons, menus, dropdown, images, scroll reveals | **Custom CSS**: replace what's there (any plan) |
 | `smsm-footer-injection.html` | Fade-up reveals in every browser, plus a frosted header on scroll | **Code Injection → Footer** (Core/Business plan or higher) |

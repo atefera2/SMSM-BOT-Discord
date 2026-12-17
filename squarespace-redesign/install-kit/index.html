@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install the redesign on Squarespace</title>
+<meta name="claude:search" content="Click-by-click guide for installing a church website redesign on Squarespace 7.1: backing up custom code, site styles, pasting custom CSS and footer code injection, and uploading a Zelle giving guide PDF and QR code. Includes copy buttons for the code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#800000;--red-deep:#5c0000;--gold:#c5972c;--gold-lo:#8a6514;--ink:#1d1d1f;--muted:#6e6e73;--bg:#fbfbfd;--card:#fff;--line:#e5e5ea;--fill:#f2f2f5;--parch:#f5f1e8;--sans:"Work Sans","Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--ink:#f5f5f7;--muted:#a1a1a6;--bg:#000;--card:#1c1c1e;--line:#38383a;--fill:#2c2c2e;--parch:#1c1a17;--gold-lo:#e3c179;--red:#a31c1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:56px 22px 96px}
+h1{font-weight:500;font-size:clamp(34px,6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:500;font-size:28px;letter-spacing:-.02em;margin:0 0 4px;line-height:1.2}
+h3{font-weight:600;font-size:17px;margin:26px 0 8px}
+p{margin:0 0 12px}
+.eyebrow{color:var(--gold-lo);font-weight:600;font-size:15px;margin-bottom:8px}
+.lead{font-size:19px;color:var(--muted)}
+.muted{color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+nav.toc a{font-size:14.5px;font-weight:500;color:var(--ink);background:var(--fill);padding:7px 14px;border-radius:999px;text-decoration:none}
+nav.toc a:hover{background:var(--line)}
+section.part{background:var(--card);border-radius:22px;padding:30px 28px;margin-top:22px;box-shadow:0 8px 28px rgba(60,0,0,.06)}
+@media(prefers-color-scheme:dark){section.part{box-shadow:none;border:1px solid var(--line)}}
+.time{font-size:14.5px;color:var(--muted);margin-bottom:18px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 16px 44px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-lo);font-weight:600;font-size:14px;display:grid;place-items:center}
+b,strong{font-weight:600}
+.ui{font-weight:600;background:var(--fill);border-radius:6px;padding:1px 7px;white-space:nowrap}
+kbd{font:500 14px var(--mono);background:var(--fill);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.callout{background:var(--parch);border-radius:14px;padding:14px 18px;margin:8px 0 16px;font-size:16px}
+.callout.warn{border-left:4px solid var(--red)}
+.check{border-left:4px solid var(--gold)}
+.code{margin:10px 0 18px}
+.code .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+textarea{width:100%;height:190px;resize:vertical;font:13px/1.5 var(--mono);color:var(--ink);background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font:500 16px var(--sans);cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{background:var(--red-deep)}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.line:hover{background:var(--fill)}
+.btn.small{min-height:36px;padding:0 14px;font-size:14.5px}
+.status{font-size:14.5px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:6px 0 16px;font-size:16px}
+td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;font-size:14px;color:var(--muted)}
+.sw{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;border:1px solid var(--line);margin-right:8px}
+code{font:14.5px var(--mono)}
+.files{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px}
+footer{margin-top:40px;font-size:14.5px;color:var(--muted);text-align:center}
+@media(max-width:560px){section.part{padding:24px 18px}ol.steps>li{padding-left:38px}ol.steps>li::before{width:26px;height:26px}td,th{padding:8px 4px;font-size:15px}.sw{width:18px;height:18px;margin-right:5px}.btn.small{padding:0 11px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">St. Mary &amp; St. Moses website</div>
+  <h1>Install the redesign, click by click.</h1>
+  <p class="lead">Follow the parts in order. Parts 1 to 5 take about 30 minutes. The copy and download buttons you need are right inside the steps.</p>
+
+  <div class="callout warn"><b>Use a laptop or desktop computer</b> (Chrome, Safari or Edge), and keep this page open in a second tab. The code settings are much easier there, and the Squarespace phone and iPad app may not show them. Changes go live <b>the moment you click Save</b>; there's no draft. That's why Part 2 makes a backup first.</div>
+
+  <nav class="toc" aria-label="Parts">
+    <a href="#p1">1 · Log in</a><a href="#p2">2 · Back up</a><a href="#p3">3 · Colours and fonts</a><a href="#p4">4 · Custom CSS</a><a href="#p5">5 · Footer code</a><a href="#p6">6 · Giving page</a><a href="#p7">7 · Pages</a><a href="#help">If something goes wrong</a>
+  </nav>
+
+  <!-- PART 1 -->
+  <section class="part" id="p1">
+    <div class="eyebrow">Part 1</div>
+    <h2>Log in and open the Pages panel</h2>
+    <div class="time">2 minutes</div>
+    <ol class="steps">
+      <li>Open a new browser tab and go to <b>squarespace.com</b>.</li>
+      <li>Click <span class="ui">Log In</span> in the top-right corner. Sign in with the account that manages the church site. It needs to be the owner or an <b>Administrator</b>; other roles can't see the code settings.</li>
+      <li>If you see a list of websites, click the <b>St. Mary &amp; St. Moses</b> site. If you only have one site, it opens on its own.</li>
+      <li>The site's dashboard opens. In the menu down the left side, click <span class="ui">Website</span>.</li>
+      <li>The <b>Pages panel</b> opens on the left: a list of every page (Home, I'm New, Calendar…). Your site shows on the right. <b>Every part below starts from this panel.</b> To get back to it at any time, click the back arrow <span class="ui">←</span> at the top of the left panel until you see the page list.</li>
+    </ol>
+  </section>
+
+  <!-- PART 2 -->
+  <section class="part" id="p2">
+    <div class="eyebrow">Part 2</div>
+    <h2>Back up the current code</h2>
+    <div class="time">5 minutes. Don't skip this.</div>
+    <ol class="steps">
+      <li>Open a blank note to paste into:
+        <br><b>Windows:</b> click Start, type <b>Notepad</b>, press <kbd>Enter</kbd>.
+        <br><b>Mac:</b> press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>TextEdit</b>, press <kbd>Enter</kbd>, click <span class="ui">New Document</span>, then in the menu bar choose <span class="ui">Format → Make Plain Text</span>.
+        <br>An email draft to yourself works too.</li>
+      <li>Go back to the Squarespace tab. In the Pages panel, <b>scroll all the way to the bottom</b>, past the list of pages, and click <span class="ui">Custom Code</span>.</li>
+      <li>Click <span class="ui">Custom CSS</span>. A code editor opens showing what's there now.</li>
+      <li>Click once anywhere inside the code. Select all of it with <kbd>Ctrl</kbd>+<kbd>A</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>A</kbd> (Mac). Copy it with <kbd>Ctrl</kbd>+<kbd>C</kbd> or <kbd>⌘</kbd>+<kbd>C</kbd>.</li>
+      <li>Switch to your note. Type <b>OLD CUSTOM CSS:</b>, press <kbd>Enter</kbd>, then paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> or <kbd>⌘</kbd>+<kbd>V</kbd>.</li>
+      <li>Back in Squarespace, click the back arrow <span class="ui">←</span> at the top of the panel to leave the editor <b>without</b> saving anything.</li>
+      <li>Click <span class="ui">Code Injection</span>. You'll see a few large boxes. The first two are <b>Header</b> and <b>Footer</b>. If either has anything in it, copy it into your note the same way, under <b>OLD HEADER:</b> and <b>OLD FOOTER:</b>. If they're empty, write "empty".
+        <div class="callout">If you see a message about upgrading instead of the boxes, your plan doesn't include Code Injection. That's fine: skip Part 5 later.</div></li>
+      <li>Leave Code Injection with the back arrow <span class="ui">←</span>, without saving.</li>
+      <li>Save your note to the Desktop as <b>Squarespace backup</b> with today's date.</li>
+    </ol>
+  </section>
+
+  <!-- PART 3 -->
+  <section class="part" id="p3">
+    <div class="eyebrow">Part 3</div>
+    <h2>Colours, fonts and buttons</h2>
+    <div class="time">10 minutes. No code.</div>
+    <h3>Open Site Styles</h3>
+    <ol class="steps">
+      <li>In the Pages panel, click <b>Home</b> so it shows on the right.</li>
+      <li>Click <span class="ui">Edit</span> in the top-left corner of the page.</li>
+      <li>In the top-right corner of the editing bar, click the <b>paintbrush icon</b> (Site Styles). A panel opens with a list: Fonts, Colors, Buttons, Animations and more.</li>
+    </ol>
+    <h3>Colours</h3>
+    <ol class="steps">
+      <li>Click <span class="ui">Colors</span>, then <span class="ui">Edit palette</span>.</li>
+      <li>You'll see five colour circles, lightest on the left and darkest on the right. Click the <b>first</b> circle. Under the colour picker there's a code box showing something like <code>#FFFFFF</code>. Click in it, delete what's there, type the new code from the table below, and press <kbd>Enter</kbd>.</li>
+      <li>Do the same for the other four circles, in order:
+        <table>
+          <tr><th>Circle</th><th>Colour</th><th>Type this</th><th></th></tr>
+          <tr><td>1 (lightest)</td><td><span class="sw" style="background:#FBFBFD"></span>Off-white</td><td><code>FBFBFD</code></td><td><button class="btn line small" data-copy="FBFBFD">Copy</button></td></tr>
+          <tr><td>2</td><td><span class="sw" style="background:#F5F1E8"></span>Parchment</td><td><code>F5F1E8</code></td><td><button class="btn line small" data-copy="F5F1E8">Copy</button></td></tr>
+          <tr><td>3 (accent)</td><td><span class="sw" style="background:#C5972C"></span>Gold</td><td><code>C5972C</code></td><td><button class="btn line small" data-copy="C5972C">Copy</button></td></tr>
+          <tr><td>4</td><td><span class="sw" style="background:#800000"></span>Maroon</td><td><code>800000</code></td><td><button class="btn line small" data-copy="800000">Copy</button></td></tr>
+          <tr><td>5 (darkest)</td><td><span class="sw" style="background:#1D1D1F"></span>Near-black</td><td><code>1D1D1F</code></td><td><button class="btn line small" data-copy="1D1D1F">Copy</button></td></tr>
+        </table>
+        If the box already has a <b>#</b> in front, leave it and type just the six characters after it.</li>
+      <li>Click the back arrow <span class="ui">←</span> at the top of the Site Styles panel until you see the main list again. Your colours are kept.</li>
+    </ol>
+    <h3>Fonts</h3>
+    <ol class="steps">
+      <li>Click <span class="ui">Fonts</span>. If a "font pack" shows at the top, leave it alone.</li>
+      <li>Click <span class="ui">Headings</span>. Click the font name to open the list, type <b>Work Sans</b> in the search box, and click it.</li>
+      <li>Set the weight (it may be called <b>Style</b> or <b>Weight</b>) to <b>500</b>, which may be labelled <b>Medium</b>.</li>
+      <li>Click <span class="ui">←</span>, then click <span class="ui">Paragraphs</span>. Check that it's <b>Work Sans</b> at weight <b>400</b> (Regular). Change it if not.</li>
+      <li>Click <span class="ui">←</span> until you're back at the main Site Styles list.</li>
+    </ol>
+    <h3>Buttons and animations</h3>
+    <ol class="steps">
+      <li>Click <span class="ui">Buttons</span>. For each button type listed (Primary, Secondary, Tertiary), click it and set <b>Shape</b> to <b>Pill</b>. Click <span class="ui">←</span> after each.</li>
+      <li>Click <span class="ui">Animations</span>. Choose <b>None</b> if you'll do Part 5. If your plan has no Code Injection, choose <b>Fade</b> with speed <b>Slow</b> instead.</li>
+      <li>Click <span class="ui">Save</span> in the top-left corner, then <span class="ui">Exit</span>.</li>
+    </ol>
+    <div class="callout check"><b>Check it:</b> open <b>stmarystmoses.com</b> in a new tab. Headings should now be the clean Work Sans font, buttons rounded, and headings that used to be navy blue now dark.</div>
+  </section>
+
+  <!-- PART 4 -->
+  <section class="part" id="p4">
+    <div class="eyebrow">Part 4</div>
+    <h2>Replace the Custom CSS</h2>
+    <div class="time">3 minutes. Works on every plan. Restyles every page at once.</div>
+    <ol class="steps">
+      <li>In the Pages panel, scroll to the bottom and click <span class="ui">Custom Code</span>, then <span class="ui">Custom CSS</span>.</li>
+      <li>Click <b>Copy Custom CSS</b> below. The button changes to "Copied".
+        <div class="code">
+          <div class="bar"><button class="btn" data-copy-from="css">Copy Custom CSS</button><span class="status" role="status"></span></div>
+          <textarea id="css" readonly spellcheck="false" aria-label="Custom CSS code">/* ==========================================================================
+   St. Mary &amp; St. Moses: minimal, clean polish for Squarespace 7.1
+   REPLACE everything currently in: Website &gt; Pages &gt; Custom Code &gt; Custom CSS
+   (older dashboards: Design &gt; Custom CSS) with this file. It already includes
+   the maroon buttons and gold accents from the old Custom CSS, so nothing is
+   lost. Works on every Squarespace plan, and styles every page of the site.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Alice&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap');
+
+:root {
+  --smsm-red: #800000;       /* the site's maroon */
+  --smsm-red-deep: #5c0000;  /* maroon hover */
+  --smsm-gold: #c5972c;      /* the site's gold */
+  --smsm-gold-hi: #e3c179;
+  --smsm-ink: #1d1d1f;
+  --smsm-muted: #6e6e73;
+  --smsm-ease: cubic-bezier(.16, 1, .3, 1);
+  --smsm-sans: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Type: Work Sans everywhere (the site's own body font), Alice for scripture ---------- */
+html { scroll-behavior: smooth; }
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4,
+.header-title-text,
+.sqs-html-content h1, .sqs-html-content h2, .sqs-html-content h3 {
+  font-family: var(--smsm-sans) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.08 !important;
+}
+p, li, .sqs-block-button-element, .sqs-button-element--primary,
+.header-nav-item a, .header-nav-folder-title, .header-nav-folder-title-text,
+.header-nav-folder-item a, .header-menu-nav-item a {
+  font-family: var(--smsm-sans) !important;
+}
+/* Menu labels: sentence case, no tracking */
+.header-nav-item a, .header-nav-folder-title, .header-nav-folder-title-text {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.sqs-html-content p { line-height: 1.55; }
+/* retire the old gold underline under every H2 */
+h2 { border-bottom: 0 !important; display: block !important; padding-bottom: 0 !important; }
+/* scripture and quotes keep a serif voice */
+blockquote, .sqs-block-quote blockquote {
+  font-family: "Alice", Georgia, serif !important;
+  font-size: clamp(22px, 2.6vw, 30px) !important;
+  line-height: 1.35 !important;
+}
+
+/* ---------- Header: frosted glass, thin, quiet ---------- */
+#header .header-announcement-bar-wrapper {
+  transition: background-color .5s var(--smsm-ease), box-shadow .5s var(--smsm-ease);
+}
+/* applied by the optional script once you scroll; without the script the header keeps its Squarespace style */
+#header.smsm-scrolled .header-announcement-bar-wrapper {
+  background-color: rgba(251, 251, 253, .72) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .08);
+}
+#header.smsm-scrolled .header-nav-item a,
+#header.smsm-scrolled .header-title-text a { color: var(--smsm-ink) !important; }
+.header-nav-item a {
+  font-size: 14px !important;
+  opacity: .85;
+  transition: opacity .3s;
+}
+.header-nav-item a:hover { opacity: 1; }
+.header-nav-item--active a { background-image: none !important; opacity: 1; }
+.header-nav-item a:hover { color: var(--smsm-gold) !important; }
+
+/* "Who we are" dropdown: frosted panel that fades and drops in */
+.header-nav-folder-content {
+  border-radius: 18px !important;
+  padding: 10px !important;
+  background: rgba(251, 251, 253, .86) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .28) !important;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .35s var(--smsm-ease), transform .45s var(--smsm-ease) !important;
+}
+.header-nav-item--folder:hover .header-nav-folder-content,
+.header-nav-item--folder:focus-within .header-nav-folder-content { opacity: 1; transform: none; }
+.header-nav-folder-item a { color: var(--smsm-ink) !important; border-radius: 10px; padding: 8px 12px !important; transition: background-color .25s; }
+.header-nav-folder-item a:hover { background: rgba(128, 0, 0, .07); color: var(--smsm-red) !important; }
+
+/* ---------- Mobile menu: Apple-style staggered fade ---------- */
+.header--menu-open .header-menu-nav-item {
+  animation: smsm-in .6s var(--smsm-ease) both;
+}
+.header--menu-open .header-menu-nav-item:nth-child(2) { animation-delay: .04s; }
+.header--menu-open .header-menu-nav-item:nth-child(3) { animation-delay: .08s; }
+.header--menu-open .header-menu-nav-item:nth-child(4) { animation-delay: .12s; }
+.header--menu-open .header-menu-nav-item:nth-child(5) { animation-delay: .16s; }
+.header--menu-open .header-menu-nav-item:nth-child(6) { animation-delay: .20s; }
+.header--menu-open .header-menu-nav-item:nth-child(7) { animation-delay: .24s; }
+.header-menu-nav-item a { font-weight: 500 !important; letter-spacing: -.02em; }
+@keyframes smsm-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Buttons: pills that lift and press ---------- */
+.sqs-block-button-element,
+.sqs-button-element--primary,
+.sqs-button-element--secondary,
+.sqs-button-element--tertiary,
+.header-actions .btn,
+.newsletter-form-button {
+  border-radius: 980px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  transition: transform .35s var(--smsm-ease), background-color .35s, box-shadow .35s !important;
+}
+/* brand colours for buttons (carried over from the old Custom CSS) */
+.sqs-block-button-element,
+.sqs-button-element--primary {
+  background-color: var(--smsm-red) !important;
+  border-color: var(--smsm-red) !important;
+  color: #fff !important;
+}
+.sqs-block-button-element:hover,
+.sqs-button-element--primary:hover {
+  background-color: var(--smsm-red-deep) !important;
+  border-color: var(--smsm-red-deep) !important;
+}
+.footer-block .sqs-block-button-element,
+.newsletter-form-button,
+[data-section-theme="dark"] .sqs-block-button-element,
+[data-section-theme="dark-bold"] .sqs-block-button-element {
+  background-color: var(--smsm-gold) !important;
+  border-color: var(--smsm-gold) !important;
+  color: #2b1500 !important;
+}
+.sqs-block-button-element:hover,
+.sqs-button-element--primary:hover,
+.sqs-button-element--secondary:hover,
+.header-actions .btn:hover { transform: translateY(-1px); }
+.sqs-block-button-element:active,
+.sqs-button-element--primary:active,
+.sqs-button-element--secondary:active,
+.header-actions .btn:active { transform: scale(.97); }
+a:focus-visible, button:focus-visible, .sqs-block-button-element:focus-visible {
+  outline: 3px solid var(--smsm-gold) !important;
+  outline-offset: 3px;
+}
+
+/* ---------- Text links: the "Learn more ›" feel ---------- */
+.sqs-html-content a {
+  text-decoration: none !important;
+  background-image: none !important;
+  color: var(--smsm-red);
+  transition: opacity .3s;
+}
+.sqs-html-content a:hover { text-decoration: underline !important; }
+a:hover { color: var(--smsm-red); }
+[data-section-theme="dark"] .sqs-html-content a,
+[data-section-theme="dark-bold"] .sqs-html-content a,
+[data-section-theme="black"] .sqs-html-content a { color: var(--smsm-gold-hi); }
+
+/* ---------- Images and cards: soft corners, slow zoom on hover ---------- */
+.fluid-image-container,
+.sqs-image-shape-container-element,
+.image-block-outer-wrapper .image-inset,
+.summary-thumbnail-container,
+.user-items-list-carousel__media-container,
+.list-item-media-inner {
+  border-radius: 24px !important;
+  overflow: hidden;
+}
+.fluid-image-container img,
+.sqs-image-shape-container-element img,
+.summary-thumbnail-container img,
+.list-item-media-inner img {
+  transition: transform 1.2s var(--smsm-ease) !important;
+}
+.fluid-image-container:hover img,
+.sqs-image-shape-container-element:hover img,
+.summary-item:hover .summary-thumbnail-container img,
+.list-item:hover .list-item-media-inner img { transform: scale(1.03); }
+
+.user-items-list-simple .list-item,
+.user-items-list-banner-slideshow .list-item,
+.summary-item {
+  transition: transform .6s var(--smsm-ease), box-shadow .6s var(--smsm-ease);
+}
+.user-items-list-simple .list-item:hover,
+.summary-item:hover { transform: translateY(-4px); }
+
+/* ---------- Scroll reveals, CSS-only (no plan upgrade needed) ----------
+   Uses scroll-driven animations: Chrome, Edge and Safari 26+. Other browsers
+   simply show everything without the effect. Turned off automatically when
+   the optional script is installed (it adds .smsm-js and handles every browser). */
+@supports (animation-timeline: view()) {
+  html:not(.smsm-js) :is(.page-section, section[data-section-theme]):not(:first-child) .fe-block,
+  html:not(.smsm-js) :is(.page-section, section[data-section-theme]):not(:first-child) .sqs-block:not(.fe-block .sqs-block),
+  html:not(.smsm-js) :is(.page-section, section[data-section-theme]):not(:first-child) .list-item {
+    animation: smsm-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+  @keyframes smsm-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- Script-driven reveals (only when the optional script is installed) ---------- */
+html.smsm-js .smsm-rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1.1s var(--smsm-ease), transform 1.1s var(--smsm-ease);
+  transition-delay: var(--smsm-d, 0s);
+}
+html.smsm-js .smsm-rv.smsm-in { opacity: 1; transform: none; }
+
+/* ---------- Footer: quiet and small ---------- */
+#footer-sections { font-size: 14px; }
+#footer-sections .sqs-html-content p { line-height: 1.6; }
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  html.smsm-js .smsm-rv { opacity: 1; transform: none; }
+}
+</textarea>
+        </div>
+        If the button says copying was blocked: click inside the grey box, press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd>, then <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>C</kbd>.</li>
+      <li>Go to the Squarespace tab. Click inside the Custom CSS editor and press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd> to select all the old code. Press <kbd>Delete</kbd> (or <kbd>Backspace</kbd>). The editor should now be empty.</li>
+      <li>Paste with <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>V</kbd>. The first line should start with <code>/* ====</code>. Scroll to the very bottom: the last line should be a single <code>}</code>.</li>
+      <li>Click <span class="ui">Save</span> at the top of the panel. It's live now.</li>
+    </ol>
+    <div class="callout check"><b>Check it:</b> open stmarystmoses.com in a new tab and force a fresh load with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Mac). Open the menu, hover a button, and look at it on your phone too.</div>
+    <div class="callout warn"><b>Looks broken?</b> Go back to Custom CSS, select all, delete, paste the <b>OLD CUSTOM CSS</b> from your backup note, and Save. The site is back exactly as it was.</div>
+  </section>
+
+  <!-- PART 5 -->
+  <section class="part" id="p5">
+    <div class="eyebrow">Part 5 · optional</div>
+    <h2>Add the footer code</h2>
+    <div class="time">3 minutes. Needs a plan above Personal (for example Core, Plus, Advanced, or the older Business plan).</div>
+    <p class="muted">This adds the gentle fade-up as you scroll and the frosted header. The site still looks right without it.</p>
+    <ol class="steps">
+      <li>In the Pages panel, scroll to the bottom, click <span class="ui">Custom Code</span>, then <span class="ui">Code Injection</span>.</li>
+      <li>Click <b>Copy footer code</b> below.
+        <div class="code">
+          <div class="bar"><button class="btn" data-copy-from="inj">Copy footer code</button><span class="status" role="status"></span></div>
+          <textarea id="inj" readonly spellcheck="false" aria-label="Footer code" style="height:150px">&lt;!--
+  St. Mary &amp; St. Moses: optional motion script for Squarespace.
+  Paste into: Website &gt; Pages &gt; Custom Code &gt; Code Injection &gt; FOOTER.
+  Needs a plan with Code Injection (Core/Business or higher).
+  It adds:
+    - fade-up reveals for every block, staggered, in every browser
+    - the frosted-glass header once you scroll past the first section
+    - nothing at all for visitors who turn on "reduce motion"
+  It never runs inside the Squarespace editor, so editing stays normal.
+--&gt;
+&lt;script&gt;
+(function () {
+  if (window.top !== window.self) return;              // editor preview: do nothing
+  var doc = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function start() {
+    var header = document.getElementById('header');
+    var SECTIONS = '#sections .page-section, #page section[data-section-theme]';
+    var first = document.querySelector(SECTIONS);
+
+    // Header turns to frosted glass after the first section
+    function onScroll() {
+      if (!header) return;
+      var limit = first ? first.offsetHeight - 80 : 40;
+      header.classList.toggle('smsm-scrolled', window.scrollY &gt; limit);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (reduce || !('IntersectionObserver' in window)) return;
+    doc.classList.add('smsm-js');
+
+    // Reveal blocks as they enter the screen, staggered within each section
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('smsm-in'); observer.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+    document.querySelectorAll(SECTIONS).forEach(function (section, s) {
+      if (s === 0) return;                               // keep the first screen instant
+      var blocks = section.querySelectorAll('.fe-block, .sqs-block:not(.fe-block .sqs-block), .list-item');
+      blocks.forEach(function (el, i) {
+        el.classList.add('smsm-rv');
+        el.style.setProperty('--smsm-d', Math.min(i, 6) * 0.07 + 's');
+        observer.observe(el);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+&lt;/script&gt;
+</textarea>
+        </div></li>
+      <li>In Squarespace, click inside the <b>Footer</b> box: the <b>second</b> box, not Header.
+        <br>If Footer is empty, just click in it.
+        <br>If it already has code (you saved it in Part 2), click at the very end of that code and press <kbd>Enter</kbd> twice, so the new code goes underneath. Don't delete what's there.</li>
+      <li>Paste with <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>V</kbd>. It starts with <code>&lt;!--</code> and ends with <code>&lt;/script&gt;</code>.</li>
+      <li>Click <span class="ui">Save</span> at the top of the panel.</li>
+    </ol>
+    <div class="callout check"><b>Check it:</b> open stmarystmoses.com in a new tab and scroll. Sections fade up into place and the header turns frosted. These effects are switched off inside the Squarespace editor on purpose, so you'll only see them on the real site.</div>
+    <div class="callout warn"><b>To undo:</b> select only the code you pasted (from <code>&lt;!--</code> to <code>&lt;/script&gt;</code>), delete it, and Save.</div>
+  </section>
+
+  <!-- PART 6 -->
+  <section class="part" id="p6">
+    <div class="eyebrow">Part 6</div>
+    <h2>Giving page: Zelle guide and QR code</h2>
+    <div class="time">10 minutes. Do the steps in this order.</div>
+    <ol class="steps">
+      <li>Download the files. They go to your <b>Downloads</b> folder. <b>Don't rename them</b>; the QR code depends on the PDF's exact name.
+        <div class="files">
+          <a class="btn" href="files/zelle-giving-guide.pdf" download data-save="zelle-giving-guide.pdf">Download the PDF guide</a>
+          <a class="btn line" href="files/zelle-guide-qr.png" download data-save="zelle-guide-qr.png">QR code (PNG, for the website)</a>
+          <a class="btn line" href="files/zelle-guide-qr.svg" download data-save="zelle-guide-qr.svg">QR code (SVG, for printing)</a>
+        </div>
+        <span class="status save-msg" role="status"></span></li>
+      <li>In the Pages panel, click the <b>Giving</b> page (its address is <code>/donate</code>). Click <span class="ui">Edit</span> in the top-left corner.</li>
+      <li><b>Remove the old Zelle QR code.</b> Click the QR image once to select it. In the small toolbar that appears, click the <b>trash can</b>.</li>
+      <li><b>Add the PDF button.</b> Click <span class="ui">Add Block</span> (top-left of the section you're editing), then choose <span class="ui">Button</span>. Drag the new button to where the QR code was.</li>
+      <li>Click the button, then the <b>pencil</b> (Edit) icon. Change the button text to <b>Open the Zelle guide (PDF)</b>.</li>
+      <li>Click the <b>Link</b> field. In its options, choose <span class="ui">File</span>, click the <b>upload</b> icon, and pick <b>zelle-giving-guide.pdf</b> from Downloads. Wait for it to finish uploading, then select it. If there's an <b>Open in new tab</b> switch, turn it on. Close the box.</li>
+      <li><b>Add the QR code.</b> Click <span class="ui">Add Block</span> → <span class="ui">Image</span>, then upload <b>zelle-guide-qr.png</b>. Place it next to the button.</li>
+      <li>Click <span class="ui">Add Block</span> → <span class="ui">Text</span>, place it under the QR code, and type <b>Scan to open the guide</b>.</li>
+      <li><b>Add the five steps.</b> Click <b>Copy the steps</b>, then add another <span class="ui">Text</span> block and paste into it.
+        <div class="code">
+          <div class="bar"><button class="btn" data-copy-from="steps">Copy the steps</button><span class="status" role="status"></span></div>
+          <textarea id="steps" readonly spellcheck="false" aria-label="Zelle steps" style="height:170px">Open your bank's app and choose Zelle, often under "Pay & Transfer" or "Send money."
+Add the church as a recipient using the email stmarymoses@yahoo.com.
+Check the name. Before you send, make sure it reads COPTIC CHURCH OF ST MARY AND ST MOSES.
+Enter the amount and add a memo saying what it's for, such as Tithe, Chapel renovation or Offering.
+Send. Your bank emails a confirmation. Keep it for your records.
+Zelle payments can't be cancelled once sent, so double-check the name and amount.</textarea>
+        </div>
+        Then select the first five lines and click the <b>numbered list</b> button in the text toolbar. Leave the last line as a normal sentence.</li>
+      <li>Keep the existing <b>Give with Zelle</b> button and the line with the Zelle email.</li>
+      <li>Click <span class="ui">Save</span> in the top-left corner, then <span class="ui">Exit</span>.</li>
+    </ol>
+    <div class="callout check"><b>Check it on your phone:</b>
+      <br>1. Open <b>stmarystmoses.com/s/zelle-giving-guide.pdf</b>. The guide should open.
+      <br>2. Point your phone's camera at the QR code on the Giving page (on a computer screen). It should open the same PDF.
+      <br>If the address says "page not found", Squarespace stored the file under a different name. Tell Claude the address the button opens, and it will make a new QR code to match.</div>
+  </section>
+
+  <!-- PART 7 -->
+  <section class="part" id="p7">
+    <div class="eyebrow">Part 7 · over the next few weeks</div>
+    <h2>Rebuild each page to match</h2>
+    <p>Parts 1 to 6 restyle the whole site. The last step is re-arranging each page's sections to match the design preview, one page at a time.</p>
+    <ol class="steps">
+      <li>Open the <b>design preview</b> in one window and Squarespace in another. The preview shows every page; the README in the project folder lists exactly what goes in each section.</li>
+      <li>To work without visitors seeing a half-finished page, make a copy first: in the Pages panel, hover over the page and click the <b>gear</b> icon. At the bottom of its settings, click <span class="ui">Duplicate Page</span>.</li>
+      <li>Drag the copy down into the <b>Not Linked</b> section of the Pages panel, so it isn't in the menu. Edit the copy.</li>
+      <li>When it's ready, swap them: drag the copy up into the menu, drag the old page down into Not Linked, and give the copy the old page's <b>URL slug</b> (in its gear settings) so links keep working.</li>
+    </ol>
+  </section>
+
+  <!-- HELP -->
+  <section class="part" id="help">
+    <div class="eyebrow">If something goes wrong</div>
+    <h2>Quick fixes</h2>
+    <h3>I can't find Custom Code</h3>
+    <p>Make sure you're on a computer, not the phone or iPad app, and that you scrolled to the very bottom of the Pages panel. If it's still missing, your login may not be an Administrator: ask the site owner to change your role under <span class="ui">Settings → Permissions &amp; Ownership</span>.</p>
+    <h3>The site looks broken after Part 4</h3>
+    <p>Paste the old CSS from your backup back into Custom CSS and Save (see the red box in Part 4). Nothing else needs undoing.</p>
+    <h3>Nothing changed when I look at the site</h3>
+    <p>Your browser is showing an old copy. Force a fresh load with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> or <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>, or open the site in a private window.</p>
+    <h3>The copy buttons don't work</h3>
+    <p>Click inside the grey code box, press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd> to select it all, and <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>C</kbd> to copy.</p>
+    <h3>A menu name doesn't match these steps</h3>
+    <p>Squarespace renames things now and then. In the editor, use the search box (magnifying glass) at the top of the left panel and type what you're looking for, such as "Custom CSS".</p>
+  </section>
+
+  <footer>Made for the St. Mary &amp; St. Moses tech team. Menu locations checked against Squarespace's help center, December 2026.</footer>
+</main>
+<script>
+(function () {
+  function flash(btn, text) {
+    var s = btn.parentElement.querySelector('.status');
+    var old = btn.dataset.label || btn.textContent;
+    btn.dataset.label = old;
+    if (s && btn.dataset.copyFrom) { s.textContent = text; setTimeout(function () { s.textContent = ''; }, 3000); }
+    else { btn.textContent = text; setTimeout(function () { btn.textContent = old; }, 1800); }
+  }
+  function copy(text, btn, el) {
+    var done = function () { flash(btn, btn.dataset.copyFrom ? 'Copied. Now paste it into Squarespace.' : 'Copied'); };
+    var fallback = function () {
+      var t = el || Object.assign(document.createElement('textarea'), { value: text });
+      if (!el) { t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); }
+      t.focus(); t.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      if (!el) t.remove();
+      if (ok) done(); else flash(btn, 'Copying was blocked. Press Ctrl/⌘+C now; the text is selected.');
+      if (el) { el.focus(); el.select(); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  var saver = null;
+  window.claude && window.claude.use && window.claude.use('downloads').then(function (d) { saver = d; }, function () {});
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]');
+    if (b) { copy(b.dataset.copy, b); return; }
+    var f = e.target.closest('[data-copy-from]');
+    if (f) { var el = document.getElementById(f.dataset.copyFrom); copy(el.value, f, el); return; }
+    var sv = e.target.closest('[data-save]');
+    if (sv && saver) {
+      e.preventDefault();
+      var msg = document.querySelector('.save-msg');
+      fetch(sv.getAttribute('href')).then(function (r) { return r.blob(); })
+        .then(function (blob) { return saver.save({ filename: sv.dataset.save, data: blob }); })
+        .then(function () { msg.textContent = 'Saved ' + sv.dataset.save + '.'; },
+              function () { msg.textContent = 'Download didn\u2019t finish. Try again.'; });
+    }
+  });
+})();
+</script>
+</body>
+</html>
