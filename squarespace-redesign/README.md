@@ -66,6 +66,25 @@ This replaces today's navy accent. That's why headings like "Join Us" currently 
 
 **Website → Pages → Custom Code → Code Injection → Footer.** Paste in all of `smsm-footer-injection.html`. It switches itself off inside the editor and for visitors who have "reduce motion" turned on.
 
+## Page skin: make the live pages look like the preview with code (no manual re-layout)
+
+Instead of rebuilding every page by hand (Step 4), a script can redraw the main pages in the preview's design, using the site's own photos and text.
+
+| File | Where it goes |
+|---|---|
+| `smsm-header-injection.html` | **Code Injection → Header.** Hides the old layout for a moment so it never flashes. |
+| `smsm-footer-injection.html` | **Code Injection → Footer**, replacing what's there. This is the skin (about 160 KB) plus the original motion script. |
+| `smsm-footer-loader.html` | Use **instead of** the big footer file only if Squarespace refuses it. Loads `smsm-skin.js` from this repo through jsDelivr. |
+
+How it behaves:
+- Runs on the 13 main pages, matched by Squarespace page id (so renaming a page's address doesn't break it). Every other page keeps its normal layout.
+- The Contact form and the Google Calendar on the live pages are moved into the new layout, so they keep working. The weekly announcements image is read from the live Calendar page, so a new image each week shows up by itself.
+- Never runs in the Squarespace editor. Add `?noskin` to any address to see the plain Squarespace page.
+- If anything fails, it removes itself and the normal page shows.
+- To undo it all, empty the Header and Footer code injection boxes.
+- The Giving page hides the PDF guide and QR column until `/s/zelle-giving-guide.pdf` exists on the site (see *Giving page* below).
+- Text comes from `preview/content.json`, so edits to wording go there (or in `preview/index.html`), then run `python3 skin/build.py` to rebuild the files above. If a page's address changes, update `PAGES_LIVE` in `skin/runtime.js` and rebuild.
+
 ## Step 4: Re-lay out each page to match the preview
 
 Open the preview next to the editor and rebuild each page with the same photos. They're already in the site's image library.
