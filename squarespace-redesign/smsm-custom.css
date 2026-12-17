@@ -60,8 +60,8 @@ blockquote, .sqs-block-quote blockquote {
 /* applied by the optional script once you scroll; without the script the header keeps its Squarespace style */
 #header.smsm-scrolled .header-announcement-bar-wrapper {
   background-color: rgba(251, 251, 253, .72) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: ~"saturate(180%) blur(20px)";
+  backdrop-filter: ~"saturate(180%) blur(20px)";
   box-shadow: 0 1px 0 rgba(0, 0, 0, .08);
 }
 #header.smsm-scrolled .header-nav-item a,
@@ -80,8 +80,8 @@ blockquote, .sqs-block-quote blockquote {
   border-radius: 18px !important;
   padding: 10px !important;
   background: rgba(251, 251, 253, .86) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: ~"saturate(180%) blur(20px)";
+  backdrop-filter: ~"saturate(180%) blur(20px)";
   box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .28) !important;
   opacity: 0;
   transform: translateY(-6px);
