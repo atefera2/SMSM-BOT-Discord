@@ -1,6 +1,6 @@
 # stmarystmoses.com: clean maroon and gold redesign
 
-A minimal, Apple-style redesign of the parish's Squarespace site. It uses the photos already on the site, keeps the existing maroon and gold, and gives every page the same look.
+A minimal, clean redesign of the parish's Squarespace site. It uses the photos already on the site, keeps the existing maroon and gold, and gives every page the same look.
 
 | File | What it is | Where it goes |
 |---|---|---|
@@ -12,7 +12,7 @@ A minimal, Apple-style redesign of the parish's Squarespace site. It uses the ph
 
 **Tested on the live site.** I injected both files into stmarystmoses.com in a headless browser. Results:
 - The dropdown becomes a frosted panel.
-- Fonts switch to Inter, or San Francisco on Apple devices.
+- Headings and body text switch to Work Sans.
 - Blocks fade up as you scroll.
 - No script errors.
 
@@ -27,7 +27,7 @@ Custom CSS applies to **every page at once**, so subpages match automatically. T
 | Maroon | `#800000` (buttons), `#5C0000` (hover) | Same |
 | Gold | `#C5972C` (accents, footer buttons) | Same |
 | Site Styles palette | Navy `#253552` accent, charcoal | Maroon / gold / white / black |
-| Fonts | Alice (headings), Work Sans (body) | Inter, or San Francisco on Apple devices; Alice kept for scripture quotes |
+| Fonts | Alice (headings), Work Sans (body) | Work Sans for headings and body; Alice kept for scripture quotes |
 | H2s | Gold underline | No underline, bigger and tighter |
 | Template | Squarespace 7.1, Fluid Engine | Same; nothing to migrate |
 
@@ -37,7 +37,7 @@ Custom CSS applies to **every page at once**, so subpages match automatically. T
 
 | Slot | Colour | Hex |
 |---|---|---|
-| Lightest | Apple off-white | `#FBFBFD` |
+| Lightest | Soft off-white | `#FBFBFD` |
 | Light | Warm parchment | `#F5F1E8` |
 | Accent | Gold | `#C5972C` |
 | Dark | Maroon | `#800000` |
@@ -45,7 +45,7 @@ Custom CSS applies to **every page at once**, so subpages match automatically. T
 
 This replaces today's navy accent. That's why headings like "Join Us" currently show up dark blue.
 
-**Fonts:** Headings **Inter**, weight 600. Body **Inter**, 400. Squarespace's Inter is the fallback; Apple devices automatically get San Francisco from the CSS.
+**Fonts:** Headings **Work Sans**, weight 500 (Medium). Body **Work Sans**, 400. Work Sans is already the site's body font, so only the heading font changes (from Alice). The CSS also sets Work Sans, so it stays consistent even if a setting is missed. Alice stays for scripture quotes.
 
 **Buttons:** Shape **Pill**.
 
@@ -107,7 +107,7 @@ The copy button and the turning PDF preview in `preview/` are web touches the co
 
 If the PDF ever changes, upload the new one **with the same file name** so the printed QR codes keep working. If Squarespace gives it a different address, the QR code needs regenerating.
 
-### Rules that make it read as Apple
+### Rules that keep it clean and minimal
 - One idea per section: a headline, a line or two, at most two buttons.
 - Short headlines. A period at the end is fine ("Every Sunday.").
 - Generous empty space. Don't fill gaps.

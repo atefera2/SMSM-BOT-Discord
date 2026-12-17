@@ -1,12 +1,12 @@
 /* ==========================================================================
-   St. Mary & St. Moses: minimal, Apple-style polish for Squarespace 7.1
+   St. Mary & St. Moses: minimal, clean polish for Squarespace 7.1
    REPLACE everything currently in: Website > Pages > Custom Code > Custom CSS
    (older dashboards: Design > Custom CSS) with this file. It already includes
    the maroon buttons and gold accents from the old Custom CSS, so nothing is
    lost. Works on every Squarespace plan, and styles every page of the site.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Alice&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alice&family=Work+Sans:wght@400;500;600;700&display=swap');
 
 :root {
   --smsm-red: #800000;       /* the site's maroon */
@@ -16,10 +16,10 @@
   --smsm-ink: #1d1d1f;
   --smsm-muted: #6e6e73;
   --smsm-ease: cubic-bezier(.16, 1, .3, 1);
-  --smsm-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --smsm-sans: "Work Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
-/* ---------- Type: San Francisco on Apple devices, Inter everywhere else ---------- */
+/* ---------- Type: Work Sans everywhere (the site's own body font), Alice for scripture ---------- */
 html { scroll-behavior: smooth; }
 body {
   -webkit-font-smoothing: antialiased;
@@ -29,16 +29,16 @@ h1, h2, h3, h4,
 .header-title-text,
 .sqs-html-content h1, .sqs-html-content h2, .sqs-html-content h3 {
   font-family: var(--smsm-sans) !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.022em !important;
-  line-height: 1.07 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.08 !important;
 }
 p, li, .sqs-block-button-element, .sqs-button-element--primary,
 .header-nav-item a, .header-nav-folder-title, .header-nav-folder-title-text,
 .header-nav-folder-item a, .header-menu-nav-item a {
   font-family: var(--smsm-sans) !important;
 }
-/* Apple-style menu labels: sentence case, no tracking */
+/* Menu labels: sentence case, no tracking */
 .header-nav-item a, .header-nav-folder-title, .header-nav-folder-title-text {
   text-transform: none !important;
   letter-spacing: 0 !important;
@@ -102,7 +102,7 @@ blockquote, .sqs-block-quote blockquote {
 .header--menu-open .header-menu-nav-item:nth-child(5) { animation-delay: .16s; }
 .header--menu-open .header-menu-nav-item:nth-child(6) { animation-delay: .20s; }
 .header--menu-open .header-menu-nav-item:nth-child(7) { animation-delay: .24s; }
-.header-menu-nav-item a { font-weight: 600 !important; letter-spacing: -.02em; }
+.header-menu-nav-item a { font-weight: 500 !important; letter-spacing: -.02em; }
 @keyframes smsm-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Buttons: pills that lift and press ---------- */

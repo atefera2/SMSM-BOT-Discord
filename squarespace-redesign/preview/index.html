@@ -8,7 +8,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alice&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
@@ -23,7 +23,7 @@
   --link:light-dark(#800000,#e3c179);
   --glass:light-dark(rgba(251,251,253,.74),rgba(22,22,23,.74));
   --ease:cubic-bezier(.16,1,.3,1);
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
+  --sans:"Work Sans","Helvetica Neue",Arial,sans-serif;
   --serif:"Alice",Georgia,serif;
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -33,7 +33,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-
 img{max-width:100%;display:block}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
-h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.07}
+h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-.02em;line-height:1.08}
 h1{font-size:clamp(40px,6.2vw,72px)}
 h2{font-size:clamp(32px,4.6vw,52px)}
 h3{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.015em;line-height:1.18}
@@ -80,7 +80,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .fly.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .55s var(--ease)}
 .fly .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:40px;padding-block:34px 44px}
 .fly small{display:block;font-size:12.5px;color:var(--muted);margin-bottom:12px}
-.fly a{display:block;color:var(--ink);font-size:21px;font-weight:600;letter-spacing:-.015em;padding:5px 0;opacity:0;transform:translateY(-6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.fly a{display:block;color:var(--ink);font-size:21px;font-weight:500;letter-spacing:-.015em;padding:5px 0;opacity:0;transform:translateY(-6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .fly.open a{opacity:1;transform:none}
 .fly div:nth-child(2) a{transition-delay:.05s}.fly div:nth-child(3) a{transition-delay:.1s}
 .fly a:hover{color:var(--link);text-decoration:none}
@@ -92,7 +92,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .sheet{position:fixed;inset:52px 0 0;z-index:58;background:var(--bg);overflow-y:auto;padding:18px 28px 40px;visibility:hidden;opacity:0;transition:opacity .4s var(--ease),visibility 0s .4s}
 .menu-open .sheet{visibility:visible;opacity:1;transition:opacity .4s var(--ease)}
 .sheet small{display:block;font-size:13px;color:var(--muted);margin:22px 0 4px}
-.sheet a{display:block;color:var(--ink);font-size:26px;font-weight:600;letter-spacing:-.02em;padding:7px 0;opacity:0;transform:translateY(-8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.sheet a{display:block;color:var(--ink);font-size:26px;font-weight:500;letter-spacing:-.02em;padding:7px 0;opacity:0;transform:translateY(-8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .sheet a.sm{font-size:19px;font-weight:500;padding:6px 0}
 .menu-open .sheet a{opacity:1;transform:none}
 @media(max-width:900px){.links,.nav .btn{display:none}.burger{display:block}.nav .wrap{gap:12px}}
@@ -132,13 +132,13 @@ a.card:hover,.card.lift:hover{text-decoration:none;transform:translateY(-4px);bo
 .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 a:hover .pic img,.lift:hover .pic img{transform:scale(1.04)}
 
-.intro p{font-size:clamp(26px,3.6vw,42px);font-weight:600;letter-spacing:-.022em;line-height:1.16;max-width:24ch}
+.intro p{font-size:clamp(26px,3.6vw,42px);font-weight:500;letter-spacing:-.022em;line-height:1.16;max-width:24ch}
 .intro p span{color:var(--muted)}
 
 .sunday{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .sunday .pic{aspect-ratio:4/3}
 .time{display:flex;align-items:baseline;gap:10px;margin:26px 0 4px;color:var(--link)}
-.time b{font-size:clamp(72px,11vw,124px);font-weight:600;letter-spacing:-.045em;line-height:.9}
+.time b{font-size:clamp(72px,11vw,124px);font-weight:500;letter-spacing:-.035em;line-height:.9}
 .time span{font-size:clamp(20px,2.6vw,30px);font-weight:600}
 .slist{list-style:none;padding:0;margin:26px 0 28px;border-top:1px solid var(--line)}
 .slist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:15px 0;border-bottom:1px solid var(--line)}
@@ -165,7 +165,7 @@ a:hover .pic img,.lift:hover .pic img{transform:scale(1.04)}
 .tile p{margin-top:8px;opacity:.88;font-size:15.5px;line-height:1.45}
 
 .say{background:#000;color:#f5f5f7}
-.say p{font-size:clamp(30px,4.6vw,58px);font-weight:600;letter-spacing:-.026em;line-height:1.12;max-width:21ch}
+.say p{font-size:clamp(30px,4.6vw,58px);font-weight:500;letter-spacing:-.026em;line-height:1.12;max-width:21ch}
 .say p span{transition:opacity .35s linear}
 .js .say p span{opacity:.22}
 .js .say p span.lit{opacity:1}
