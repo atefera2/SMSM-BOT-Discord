@@ -231,7 +231,25 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .give blockquote{color:#f5f5f7;max-width:26ch;margin-inline:auto}
 .give blockquote cite{color:var(--gold-hi)}
 .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:-80px;position:relative;z-index:2}
-.qr{width:150px;border-radius:16px;background:#fff;padding:8px;margin:18px 0 22px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn.copied{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--red)}
+.payee{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.payee div{display:contents}.payee dt{color:var(--muted)}.payee dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.howto{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.steps{list-style:none;counter-reset:s;margin:22px 0 0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px;line-height:1.5}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:600 14px/30px var(--sans);text-align:center}
+.pdfcol{display:flex;flex-direction:column;gap:26px;align-items:center}
+.qrprint{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--bg,#f5f5f7);box-shadow:inset 0 0 0 1px var(--line);max-width:320px}
+.qrprint img{width:84px;height:84px;border-radius:10px;flex:none}
+.qrprint b{display:block;font-weight:600}.qrprint .note{display:block;margin-top:2px}
+.dl{display:flex;gap:14px;margin-top:6px;font-size:14px;font-weight:500}
+.pdf{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:inherit;text-decoration:none}
+.pdf:hover{text-decoration:none}
+.sheet-prev{display:block;width:min(240px,70%);aspect-ratio:8.5/11;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.08),0 24px 48px -22px rgba(60,0,0,.35);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.sheet-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.pdf:hover .sheet-prev{transform:translateY(-4px) rotate(-1deg);box-shadow:0 2px 6px rgba(0,0,0,.08),0 34px 60px -24px rgba(60,0,0,.42)}
+.pdf-meta{display:flex;flex-direction:column;gap:2px}
 .form{display:grid;gap:14px}
 label{font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
 input,textarea{width:100%;font:16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;transition:border-color .3s,box-shadow .3s}
@@ -270,7 +288,8 @@ main.out{opacity:0}
 @keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
 
 @media(max-width:900px){
-  .sunday,.split,.grid2,.ways{grid-template-columns:minmax(0,1fr)}
+  .sunday,.split,.grid2,.ways,.howto{grid-template-columns:minmax(0,1fr)}
+  .payee{grid-template-columns:minmax(0,1fr);gap:2px}.payee dd{margin-bottom:10px}
   .grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .social{grid-template-columns:repeat(2,minmax(0,1fr))}
   .timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
@@ -596,19 +615,49 @@ giving: {title: 'Giving', render: () => `
       <blockquote class="rv" style="--d:.12s;margin-top:34px">“So let each one give as he purposes in his heart, not grudgingly or of necessity; for God loves a cheerful giver.”<cite>2 Corinthians 9:7</cite></blockquote>
     </div>
   </section>
-  <section style="padding-bottom:clamp(72px,9vw,120px)"><div class="wrap ways">
+  <section style="padding-bottom:clamp(40px,5vw,64px)"><div class="wrap ways">
     <div class="card rv">
-      <p class="eyebrow">Preferred</p><h2 style="font-size:clamp(28px,3.4vw,38px)">Zelle.</h2>
-      <p style="color:var(--muted);margin-top:10px">Scan the code in your banking app, or tap below.</p>
-      <img class="qr" src="img/zelle-qr.webp" alt="Zelle QR code for donations" loading="lazy">
-      <a class="btn red" href="https://enroll.zellepay.com/qr-codes?data=ewogICJ0b2tlbiIgOiAic3RtYXJ5bW9zZXNAeWFob28uY29tIiwKICAiYWN0aW9uIiA6ICJwYXltZW50IiwKICAibmFtZSIgOiAiQ09QVElDIENIVVJDSCBPRiBTVCBNQVJZIEFORCBTVCBNT1NFUyIKfQ==">Give with Zelle</a>
-      <p class="note" style="margin-top:16px">If the QR code does not work, Zelle to: Stmarymoses@yahoo.com</p>
+      <p class="eyebrow">Preferred · no fees</p><h2 style="font-size:clamp(28px,3.4vw,38px)">Zelle.</h2>
+      <p style="color:var(--muted);margin:10px 0 26px">Straight from your bank to the church. Tap below on your phone, or send to the email below from Zelle in your bank’s app.</p>
+      <div class="acts">
+        <a class="btn red" href="https://enroll.zellepay.com/qr-codes?data=ewogICJ0b2tlbiIgOiAic3RtYXJ5bW9zZXNAeWFob28uY29tIiwKICAiYWN0aW9uIiA6ICJwYXltZW50IiwKICAibmFtZSIgOiAiQ09QVElDIENIVVJDSCBPRiBTVCBNQVJZIEFORCBTVCBNT1NFUyIKfQ==" target="_blank" rel="noopener">Give with Zelle</a>
+        <button class="btn line" type="button" data-copy="stmarymoses@yahoo.com">Copy Zelle email</button>
+      </div>
+      <dl class="payee"><div><dt>Send to</dt><dd>stmarymoses@<wbr>yahoo.com</dd></div><div><dt>Name shown</dt><dd>Coptic Church of St Mary and St Moses</dd></div></dl>
     </div>
     <div class="card rv" style="--d:.08s">
       <p class="eyebrow">Card or bank</p><h2 style="font-size:clamp(28px,3.4vw,38px)">PayPal.</h2>
       <p style="color:var(--muted);margin:10px 0 26px">Give securely with PayPal, by card or bank account.</p>
-      <a class="btn line" href="https://www.paypal.com/donate?token=uF11SOIt9_sWb-1IFpJuirRdCKduO6QCbQ6fa8N8jVswP2WW4HoUzr8ElGExkEnAWj2O4zLAA4bkJZOv">Give with PayPal</a>
+      <a class="btn line" href="https://www.paypal.com/donate?token=uF11SOIt9_sWb-1IFpJuirRdCKduO6QCbQ6fa8N8jVswP2WW4HoUzr8ElGExkEnAWj2O4zLAA4bkJZOv" target="_blank" rel="noopener">Give with PayPal</a>
       <blockquote style="font-size:20px;margin-top:34px">“He who sows sparingly will also reap sparingly, and he who sows bountifully will also reap bountifully.”<cite>2 Corinthians 9:6</cite></blockquote>
+    </div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="howto card rv">
+      <div>
+        <p class="eyebrow">New to Zelle?</p>
+        <h2 style="font-size:clamp(28px,3.4vw,40px)">How to give with Zelle.</h2>
+        <ol class="steps">
+          <li><b>Open your bank’s app</b> and choose Zelle, often under “Pay &amp; Transfer” or “Send money.”</li>
+          <li><b>Add the church as a recipient</b> using the email <b>stmarymoses@yahoo.com</b>.</li>
+          <li><b>Check the name.</b> Before you send, make sure it reads <b>COPTIC CHURCH OF ST MARY AND ST MOSES</b>.</li>
+          <li><b>Enter the amount</b> and add a memo saying what it’s for, such as <i>Tithe</i>, <i>Chapel renovation</i> or <i>Offering</i>.</li>
+          <li><b>Send.</b> Your bank emails a confirmation. Keep it for your records.</li>
+        </ol>
+        <p class="note" style="margin-top:6px">Zelle payments can’t be cancelled once sent, so double-check the name and amount.</p>
+      </div>
+      <div class="pdfcol">
+        <a class="pdf" href="files/zelle-giving-guide.pdf" target="_blank" rel="noopener" aria-label="Open the Zelle giving guide (PDF, 1 page)">
+          <span class="sheet-prev"><img src="img/zelle-guide-preview.webp" alt="" loading="lazy"></span>
+          <span class="pdf-meta"><b>Zelle giving guide</b><span class="note">PDF · 1 page · printable</span></span>
+          <span class="btn red">Open PDF</span>
+        </a>
+        <div class="qrprint">
+          <img src="img/zelle-guide-qr.webp" alt="QR code that opens the Zelle giving guide" loading="lazy">
+          <div><b>Scan to open the guide</b><span class="note">Print this code on bulletins and flyers.</span>
+            <span class="dl"><a href="files/zelle-guide-qr.png" data-save="SMSM-zelle-guide-QR.png">PNG</a><a href="files/zelle-guide-qr.svg" data-save="SMSM-zelle-guide-QR.svg">SVG</a><a href="files/zelle-giving-guide.pdf" data-save="SMSM-Zelle-giving-guide.pdf">PDF</a></span><span class="note save-msg" role="status"></span></div>
+        </div>
+      </div>
     </div>
   </div></section>
   ${next('contact', 'Next', 'Contact')}`},
@@ -723,7 +772,24 @@ const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(f
 addEventListener('scroll', onScroll, {passive: true});
 addEventListener('resize', onScroll);
 
+let saver = null;
+window.claude?.use?.('downloads').then(d => { saver = d; }, () => {});
 main.addEventListener('click', e => {
+  const sv = e.target.closest('[data-save]');
+  if (sv && saver) {
+    e.preventDefault();
+    const msg = sv.closest('.qrprint')?.querySelector('.save-msg');
+    const say = t => { if (msg) { msg.textContent = t; setTimeout(() => { msg.textContent = ''; }, 3000); } };
+    fetch(sv.href).then(r => r.blob())
+      .then(b => saver.save({filename: sv.dataset.save, data: b}))
+      .then(() => say('Saved.'), err => { if (err?.code !== 'declined') say('Couldn’t save here. Try opening the page in a browser.'); });
+  }
+  const c = e.target.closest('[data-copy]');
+  if (c) {
+    const done = () => { c.textContent = 'Copied'; c.classList.add('copied'); setTimeout(() => { c.textContent = 'Copy Zelle email'; c.classList.remove('copied'); }, 1800); };
+    const fallback = () => { const t = Object.assign(document.createElement('textarea'), {value: c.dataset.copy}); document.body.append(t); t.select(); try { document.execCommand('copy'); done(); } catch { c.textContent = c.dataset.copy; } t.remove(); };
+    navigator.clipboard?.writeText(c.dataset.copy).then(done, fallback) ?? fallback();
+  }
   const j = e.target.closest('[data-jump]');
   if (j) document.getElementById(j.dataset.jump)?.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
   const a = e.target.closest('[data-rail]');

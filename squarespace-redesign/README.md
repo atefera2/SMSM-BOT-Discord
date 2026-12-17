@@ -7,6 +7,8 @@ A minimal, Apple-style redesign of the parish's Squarespace site. It uses the ph
 | `preview/` | The finished look, every page, with motion. Built from the live site's own text and photos. | Nowhere. It's the blueprint. |
 | `smsm-custom.css` | Site-wide styling: type, buttons, menus, dropdown, images, scroll reveals | **Custom CSS**: replace what's there (any plan) |
 | `smsm-footer-injection.html` | Fade-up reveals in every browser, plus a frosted header on scroll | **Code Injection → Footer** (Core/Business plan or higher) |
+| `preview/files/zelle-giving-guide.pdf` | One-page printable Zelle guide | Upload to the Giving page (see *Giving page* below) |
+| `preview/files/zelle-guide-qr.png` / `.svg` | QR code that opens the guide | Bulletins, flyers, posters, the Giving page |
 
 **Tested on the live site.** I injected both files into stmarystmoses.com in a headless browser. Results:
 - The dropdown becomes a frosted panel.
@@ -79,9 +81,31 @@ Open the preview next to the editor and rebuild each page with the same photos. 
 | H.G. Bishop David | `/the-coptic-pope` | Same layout as the priest page |
 | H.H. Pope Tawadros II | `/the-coptic-church` | Same layout as the priest page |
 | Calendar | `/calendar` | Announcements image in a card; the weekly service list; keep the Google Calendar embed |
-| Giving | `/donate` | Dark candles photo with the 2 Corinthians quote; two cards: Zelle (with QR code) and PayPal |
+| Giving | `/donate` | Dark candles photo with the 2 Corinthians quote; two cards: Zelle and PayPal. Below them, the 5 Zelle steps next to the PDF guide and its QR code. See *Giving page* below. |
 | Contact | `/contact` | Form on the left; address, email, directions and the Colossians quote on the right |
 | Resources | `/meditations` | Coptic Reader and liturgy map cards; the storm image and meditation |
+
+### Giving page
+The Zelle payment QR code is gone. In its place is a QR code that opens the printable Zelle guide. Set it up in this order, because **the QR code only works once the PDF is on the site under this exact name**.
+
+1. **Upload the PDF.** On `/donate`, add a Button block labelled **Open PDF**. In its link settings choose **File → Upload file**, and upload `zelle-giving-guide.pdf` without renaming it. Turn on *Open in new tab*.
+   - Squarespace serves it at `https://www.stmarystmoses.com/s/zelle-giving-guide.pdf`, which is the address the QR code holds.
+   - Open that address on your phone to confirm, then scan the QR code to check it lands on the same file.
+2. **Remove the old Zelle QR image** from the Zelle section. Keep the **Give with Zelle** button (it opens Zelle on phones) and the line *Zelle to: stmarymoses@yahoo.com*.
+3. **Add the steps** as a Text block with a numbered list:
+   1. **Open your bank's app** and choose Zelle, often under "Pay & Transfer" or "Send money."
+   2. **Add the church as a recipient** using the email **stmarymoses@yahoo.com**.
+   3. **Check the name.** Before you send, make sure it reads **COPTIC CHURCH OF ST MARY AND ST MOSES**.
+   4. **Enter the amount** and add a memo saying what it's for, such as *Tithe*, *Chapel renovation* or *Offering*.
+   5. **Send.** Your bank emails a confirmation. Keep it for your records.
+
+   Then a small line underneath: *Zelle payments can't be cancelled once sent, so double-check the name and amount.*
+4. **Add the guide QR code.** Put `zelle-guide-qr.png` in an Image block next to the Open PDF button, captioned *Scan to open the guide*.
+5. **For print,** use `zelle-guide-qr.svg`. It scales to any size without blurring. Keep it at least 2 cm (¾ in) wide, with the white border around it.
+
+The copy button and the turning PDF preview in `preview/` are web touches the concept page shows. On Squarespace, a plain button and image do the same job.
+
+If the PDF ever changes, upload the new one **with the same file name** so the printed QR codes keep working. If Squarespace gives it a different address, the QR code needs regenerating.
 
 ### Rules that make it read as Apple
 - One idea per section: a headline, a line or two, at most two buttons.
