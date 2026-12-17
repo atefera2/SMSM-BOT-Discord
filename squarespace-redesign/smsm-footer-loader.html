@@ -1,0 +1,63 @@
+<!--
+  St. Mary & St. Moses page skin, part 2 of 2, SMALL VERSION.
+  Use this INSTEAD of smsm-footer-injection.html only if Squarespace refuses the big one.
+  It loads smsm-skin.js from the repository through jsDelivr (a free public CDN).
+  Replace REF with a branch name (main) or a commit id. jsDelivr can take up to 12 hours to notice a change on a branch;
+  a commit id is instant.
+-->
+<script src="https://cdn.jsdelivr.net/gh/atefera2/SMSM-BOT-Discord@REF/squarespace-redesign/smsm-skin.js" defer></script>
+<!--
+  St. Mary & St. Moses: optional motion script for Squarespace.
+  Paste into: Website > Pages > Custom Code > Code Injection > FOOTER.
+  Needs a plan with Code Injection (Core/Business or higher).
+  It adds:
+    - fade-up reveals for every block, staggered, in every browser
+    - the frosted-glass header once you scroll past the first section
+    - nothing at all for visitors who turn on "reduce motion"
+  It never runs inside the Squarespace editor, so editing stays normal.
+-->
+<script>
+(function () {
+  if (window.top !== window.self) return;              // editor preview: do nothing
+  var doc = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function start() {
+    var header = document.getElementById('header');
+    var SECTIONS = '#sections .page-section, #page section[data-section-theme]';
+    var first = document.querySelector(SECTIONS);
+
+    // Header turns to frosted glass after the first section
+    function onScroll() {
+      if (!header) return;
+      var limit = first ? first.offsetHeight - 80 : 40;
+      header.classList.toggle('smsm-scrolled', window.scrollY > limit);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (reduce || !('IntersectionObserver' in window)) return;
+    doc.classList.add('smsm-js');
+
+    // Reveal blocks as they enter the screen, staggered within each section
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('smsm-in'); observer.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+    document.querySelectorAll(SECTIONS).forEach(function (section, s) {
+      if (s === 0) return;                               // keep the first screen instant
+      var blocks = section.querySelectorAll('.fe-block, .sqs-block:not(.fe-block .sqs-block), .list-item');
+      blocks.forEach(function (el, i) {
+        el.classList.add('smsm-rv');
+        el.style.setProperty('--smsm-d', Math.min(i, 6) * 0.07 + 's');
+        observer.observe(el);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>

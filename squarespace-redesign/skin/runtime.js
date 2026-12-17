@@ -1,8 +1,7 @@
 /* St. Mary & St. Moses page skin: runtime.
-   build.py wraps this file together with the page templates taken from
-   preview/index.html, so the live site renders exactly what the preview shows.
-   Placeholders filled in by build.py: __TEMPLATES__, __CONTENT__, __IMAGES__,
-   __CHROME__, __QR_SVG__, __CSS__. */
+   skin/build.py fills the double-underscore placeholders below with the page templates, text,
+   photo addresses, menu/footer markup and CSS taken from preview/index.html, so the live site
+   renders exactly what the preview shows. Edit skin/runtime.js or the preview, then rebuild. */
 (function () {
   'use strict';
   if (window.top !== window.self) return;                       // Squarespace editor: leave it alone
@@ -10,25 +9,26 @@
   function off() { html.classList.remove('smsm-pending', 'smsm-on'); }
   if (/[?&]noskin\b/.test(location.search)) { off(); return; }   // ?noskin shows the plain Squarespace page
 
-  // Live URL of each preview page. The suggested new slugs are listed too, so renaming pages later keeps working.
-  var ROUTES = {
-    'home': ['/'],
-    'im-new': ['/im-n', '/im-new'],
-    'history': ['/a-brief-history-of-smsm'],
-    'faith': ['/our-faith'],
-    'coptic-church': ['/our-vision', '/the-coptic-church-history'],
-    'saints': ['/our-church-saints'],
-    'priest': ['/the-coptic-diocese-of-ny-ne', '/our-priest'],
-    'diocese': ['/the-coptic-pope', '/our-bishop'],
-    'pope': ['/the-coptic-church', '/our-pope'],
-    'calendar': ['/calendar'],
-    'giving': ['/donate', '/giving'],
-    'contact': ['/contact'],
-    'resources': ['/meditations', '/resources']
+  // One line per page: the preview page it uses, the address links should point to, and the page's
+  // Squarespace id (from <body id="collection-...">). Pages are matched by id first, so renaming a page's
+  // address never breaks the skin. If you rename an address, change "url" here (and in build.py's PAGES) and rebuild.
+  var PAGES_LIVE = {
+    'home':          { url: '/',                             id: '6749c054d7004928894f79c1' },
+    'im-new':        { url: '/im-n',                         id: '674a41ee0863404708eb4b77' },
+    'history':       { url: '/a-brief-history-of-smsm',      id: '674a2cfd53da7b3f6c0d634a' },
+    'faith':         { url: '/our-faith',                    id: '674a3ef1dc73de48095ff9a7' },
+    'coptic-church': { url: '/our-vision',                   id: '6749b9ecd7004928894efd65' },
+    'saints':        { url: '/our-church-saints',            id: '6749b9e0d7004928894ef914' },
+    'priest':        { url: '/the-coptic-diocese-of-ny-ne',  id: '6749b9ded7004928894ef901' },
+    'diocese':       { url: '/the-coptic-pope',              id: '6749b9e2d7004928894efc5d' },
+    'pope':          { url: '/the-coptic-church',            id: '6749b9e2d7004928894efc50' },
+    'calendar':      { url: '/calendar',                     id: '67cca47580ce563305d12c30' },
+    'giving':        { url: '/donate',                       id: '6749b9e8d7004928894efd2c' },
+    'contact':       { url: '/contact',                      id: '6749b9ebd7004928894efd50' },
+    'resources':     { url: '/meditations',                  id: '6749b9dbd7004928894ef8b4' }
   };
-  var path = location.pathname.replace(/\/+$/, '') || '/';
-  var route = null;
-  Object.keys(ROUTES).forEach(function (k) { if (ROUTES[k].indexOf(path.toLowerCase()) > -1) route = k; });
+  var route = null, bodyId = (document.body.id || '').replace(/^collection-/, '');
+  Object.keys(PAGES_LIVE).forEach(function (k) { if (PAGES_LIVE[k].id === bodyId) route = k; });
   if (!route) { off(); return; }                                 // any other page keeps its Squarespace layout
 
   var IMAGES = __IMAGES__;
@@ -73,7 +73,7 @@
     });
     $$('a[href^="#"]', root).forEach(function (a) {
       var k = a.getAttribute('href').slice(1);
-      if (ROUTES[k]) a.setAttribute('href', ROUTES[k][0]);
+      if (PAGES_LIVE[k]) a.setAttribute('href', PAGES_LIVE[k].url);
     });
     $$('a[href="files/zelle-giving-guide.pdf"]', root).forEach(function (a) { a.href = PDF; a.removeAttribute('data-save'); });
     $$('a[href="files/zelle-guide-qr.png"]', root).forEach(function (a) { a.remove(); });

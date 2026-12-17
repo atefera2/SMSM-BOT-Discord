@@ -203,6 +203,15 @@ def main():
               '  It redraws the main pages in the new design, using the site\'s own photos and text.\n'
               '  It never runs inside the Squarespace editor, and pages it doesn\'t know keep their normal layout.\n-->\n'
               '<script>\n' + runtime + '</script>\n' + LEGACY.read_text())
+    (KIT / 'smsm-skin.js').write_text(runtime)
+    loader = ('<!--\n  St. Mary & St. Moses page skin, part 2 of 2, SMALL VERSION.\n'
+              '  Use this INSTEAD of smsm-footer-injection.html only if Squarespace refuses the big one.\n'
+              '  It loads smsm-skin.js from the repository through jsDelivr (a free public CDN).\n'
+              '  Replace REF with a branch name (main) or a commit id. jsDelivr can take up to 12 hours to notice a change on a branch;\n'
+              '  a commit id is instant.\n-->\n'
+              '<script src="https://cdn.jsdelivr.net/gh/atefera2/SMSM-BOT-Discord@REF/squarespace-redesign/smsm-skin.js" defer></script>\n'
+              + LEGACY.read_text())
+    (KIT / 'smsm-footer-loader.html').write_text(loader)
     (KIT / 'smsm-header-injection.html').write_text(HEADER)
     (KIT / 'smsm-footer-injection.html').write_text(footer)
     print('header %d bytes, footer %d bytes' % (len(HEADER.encode()), len(footer.encode())))
