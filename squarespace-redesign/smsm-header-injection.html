@@ -1,0 +1,13 @@
+<!--
+  St. Mary & St. Moses page skin, part 1 of 2.
+  Paste into: Website > Pages > Custom Code > Code Injection > HEADER.
+  Hides the old layout for a moment while the new one draws, so visitors never see it flash.
+  If the footer part is missing or fails, the normal page shows again after 2.5 seconds.
+  Add ?noskin to any address (stmarystmoses.com/?noskin) to see the plain Squarespace page.
+-->
+<script>
+(function(){if(window.top!==window.self||/[?&]noskin\b/.test(location.search))return;
+var h=document.documentElement;h.classList.add('smsm-pending');
+setTimeout(function(){h.classList.remove('smsm-pending')},2500);})();
+</script>
+<style>html.smsm-pending body{visibility:hidden}</style>
