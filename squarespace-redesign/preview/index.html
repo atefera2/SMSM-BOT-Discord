@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMSM website redesign</title>
+<meta name="claude:search" content="A full redesign concept of a Coptic Orthodox church website in maroon and gold with a minimal, Apple-style look, using the parish's own photographs. Every page of the site is included: home, first visit, history, faith, saints, clergy, diocese, pope, calendar, giving, contact and resources, with smooth page crossfades, a frosted navigation bar, photos that scale as you scroll and fade-up reveals. Also called a church website mockup or Squarespace theme prototype.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --red:#800000;--red-deep:#5c0000;--red-ink:#3a0000;
+  --gold:#c5972c;--gold-hi:#e3c179;--gold-lo:#9c7520;
+  --bg:light-dark(#fbfbfd,#000);
+  --alt:light-dark(#f5f1e8,#121212);
+  --card:light-dark(#fff,#1c1c1e);
+  --ink:light-dark(#1d1d1f,#f5f5f7);
+  --muted:light-dark(#6e6e73,#a1a1a6);
+  --line:light-dark(#d2d2d7,#38383a);
+  --link:light-dark(#800000,#e3c179);
+  --glass:light-dark(rgba(251,251,253,.74),rgba(22,22,23,.74));
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
+  --serif:"Alice",Georgia,serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.07}
+h1{font-size:clamp(40px,6.2vw,72px)}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.015em;line-height:1.18}
+p{margin:0}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(22px,env(safe-area-inset-left,0px))}
+.narrow{max-width:720px;margin-inline:auto;padding-inline:22px}
+.band{padding-block:clamp(72px,10vw,140px)}
+.alt{background:var(--alt)}
+.eyebrow{font-size:clamp(16px,1.6vw,19px);font-weight:600;color:var(--gold-lo);margin-bottom:12px}
+:root[data-theme=dark] .eyebrow{color:var(--gold-hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .eyebrow{color:var(--gold-hi)}}
+.lede{font-size:clamp(19px,2vw,23px);line-height:1.42;color:var(--muted);max-width:36em}
+.center{text-align:center}.center .lede{margin-inline:auto}
+.more{display:inline-flex;align-items:center;gap:.2em;font-size:17px;font-weight:500}
+.more::after{content:"›";font-size:1.3em;line-height:1;transition:transform .45s var(--ease)}
+.more:hover{text-decoration:none}.more:hover::after{transform:translateX(4px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:980px;font:500 17px/1 var(--sans);border:0;cursor:pointer;text-decoration:none;transition:transform .4s var(--ease),background-color .3s,box-shadow .3s,color .3s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red-deep)}
+.btn.gold{background:var(--gold);color:#2b1500}.btn.gold:hover{background:var(--gold-hi)}
+.btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.btn.line{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.center .row{justify-content:center}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.note{font-size:13px;color:var(--muted)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:60;height:52px;background:var(--glass);color:var(--ink);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 color-mix(in srgb,var(--line) 70%,transparent);transition:background-color .5s var(--ease),color .5s var(--ease),box-shadow .5s;view-transition-name:nav}
+.nav.over{background:rgba(20,0,0,.18);color:#fff;box-shadow:none}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:inherit;font-weight:600;font-size:15.5px;letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:50%}
+.links{display:flex;align-items:center;gap:26px}
+.links a,.links button{color:inherit;font:400 13.5px var(--sans);opacity:.86;background:none;border:0;padding:6px 0;cursor:pointer;transition:opacity .3s}
+.links a:hover,.links button:hover,.links .on{opacity:1;text-decoration:none}
+.links .on{font-weight:600}
+.links button::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .4s var(--ease)}
+.links button[aria-expanded=true]::after{transform:translateY(0) rotate(-135deg)}
+.nav .btn{min-height:30px;padding:0 14px;font-size:13px}
+.fly{position:fixed;inset:52px 0 auto;z-index:59;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 20px 40px -20px rgba(0,0,0,.25);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .55s var(--ease),visibility 0s .55s;view-transition-name:fly}
+.fly.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .55s var(--ease)}
+.fly .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:40px;padding-block:34px 44px}
+.fly small{display:block;font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.fly a{display:block;color:var(--ink);font-size:21px;font-weight:600;letter-spacing:-.015em;padding:5px 0;opacity:0;transform:translateY(-6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.fly.open a{opacity:1;transform:none}
+.fly div:nth-child(2) a{transition-delay:.05s}.fly div:nth-child(3) a{transition-delay:.1s}
+.fly a:hover{color:var(--link);text-decoration:none}
+.burger{display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;color:inherit;cursor:pointer;position:relative}
+.burger i{position:absolute;left:13px;width:18px;height:1.5px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
+.burger i:first-child{top:18px}.burger i:last-child{top:25px}
+.menu-open .burger i:first-child{top:21.5px;transform:rotate(45deg)}
+.menu-open .burger i:last-child{top:21.5px;transform:rotate(-45deg)}
+.sheet{position:fixed;inset:52px 0 0;z-index:58;background:var(--bg);overflow-y:auto;padding:18px 28px 40px;visibility:hidden;opacity:0;transition:opacity .4s var(--ease),visibility 0s .4s}
+.menu-open .sheet{visibility:visible;opacity:1;transition:opacity .4s var(--ease)}
+.sheet small{display:block;font-size:13px;color:var(--muted);margin:22px 0 4px}
+.sheet a{display:block;color:var(--ink);font-size:26px;font-weight:600;letter-spacing:-.02em;padding:7px 0;opacity:0;transform:translateY(-8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.sheet a.sm{font-size:19px;font-weight:500;padding:6px 0}
+.menu-open .sheet a{opacity:1;transform:none}
+@media(max-width:900px){.links,.nav .btn{display:none}.burger{display:block}.nav .wrap{gap:12px}}
+
+/* ---------- home hero ---------- */
+.hero{position:relative;height:min(100svh,960px);min-height:580px;overflow:hidden;background:var(--red-ink);color:#fff}
+.hero .ph{position:absolute;inset:0;will-change:transform}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,0,0,.78) 0%,rgba(40,0,0,.35) 38%,rgba(0,0,0,0) 60%,rgba(20,0,0,.55) 100%)}
+.hero .copy{position:relative;z-index:2;text-align:center;padding-top:clamp(108px,17vh,170px);will-change:transform,opacity}
+.hero h1{font-size:clamp(38px,5.8vw,68px);max-width:15ch;margin-inline:auto;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero .where{font-size:clamp(15px,1.6vw,19px);color:var(--gold-hi);font-weight:600;margin-bottom:14px}
+.hero .row{justify-content:center;margin-top:30px}
+.scrollcue{position:absolute;z-index:2;left:50%;bottom:26px;width:26px;height:42px;margin-left:-13px;border:1.5px solid rgba(255,255,255,.7);border-radius:20px}
+.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 2s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}80%{opacity:0;transform:translateY(12px)}100%{opacity:0}}
+
+/* ---------- subpage hero ---------- */
+.phero{padding-top:clamp(110px,14vw,170px)}
+.phero h1{max-width:17ch}
+.phero.center h1{margin-inline:auto}
+.phero .lede{margin-top:20px}
+.shot{margin-top:clamp(40px,6vw,72px);border-radius:28px;overflow:hidden;transform-origin:50% 0;will-change:transform;background:var(--alt)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.wide{aspect-ratio:16/8}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,90px);align-items:center}
+.split .shot{margin-top:0;aspect-ratio:4/5}
+.cap{font-size:14px;color:var(--muted);margin-top:14px}
+
+/* ---------- blocks ---------- */
+.card{background:var(--card);border-radius:28px;padding:clamp(26px,3.4vw,40px);box-shadow:0 1px 3px rgba(0,0,0,.04),0 22px 50px -26px rgba(60,0,0,.22);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+a.card{display:block;color:inherit}
+a.card:hover,.card.lift:hover{text-decoration:none;transform:translateY(-4px);box-shadow:0 1px 3px rgba(0,0,0,.05),0 30px 60px -26px rgba(60,0,0,.32)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pic{border-radius:24px;overflow:hidden;background:var(--alt)}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+a:hover .pic img,.lift:hover .pic img{transform:scale(1.04)}
+
+.intro p{font-size:clamp(26px,3.6vw,42px);font-weight:600;letter-spacing:-.022em;line-height:1.16;max-width:24ch}
+.intro p span{color:var(--muted)}
+
+.sunday{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.sunday .pic{aspect-ratio:4/3}
+.time{display:flex;align-items:baseline;gap:10px;margin:26px 0 4px;color:var(--link)}
+.time b{font-size:clamp(72px,11vw,124px);font-weight:600;letter-spacing:-.045em;line-height:.9}
+.time span{font-size:clamp(20px,2.6vw,30px);font-weight:600}
+.slist{list-style:none;padding:0;margin:26px 0 28px;border-top:1px solid var(--line)}
+.slist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.slist b{font-weight:600}
+.slist span{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.slist small{grid-column:1/-1;color:var(--muted);font-size:15px}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;transition:background-color .3s,transform .3s var(--ease)}
+.arrows button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+.arrows button:active{transform:scale(.92)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;--pad:max(22px,calc((100vw - 1180px)/2 + 22px));scroll-padding-inline:var(--pad);padding:34px var(--pad) 16px;scrollbar-width:none;outline:none}
+.rail::-webkit-scrollbar{display:none}
+.tile{position:relative;flex:0 0 clamp(270px,31vw,370px);scroll-snap-align:start;border-radius:28px;overflow:hidden;aspect-ratio:4/5;color:#fff;background:var(--red-ink);transition:transform .6s var(--ease)}
+.tile:hover{transform:scale(1.012)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,0,0,.86) 0%,rgba(30,0,0,.4) 32%,rgba(30,0,0,.05) 50%,rgba(0,0,0,0) 60%,rgba(20,0,0,.55) 100%)}
+.tile .t{position:relative;z-index:1;padding:26px}
+.tile small{display:block;font-size:15px;font-weight:600;color:var(--gold-hi);margin-bottom:6px}
+.tile h3{font-size:26px}
+.tile .when{position:absolute;z-index:1;left:26px;bottom:22px;font-size:17px;font-weight:600}
+.tile p{margin-top:8px;opacity:.88;font-size:15.5px;line-height:1.45}
+
+.say{background:#000;color:#f5f5f7}
+.say p{font-size:clamp(30px,4.6vw,58px);font-weight:600;letter-spacing:-.026em;line-height:1.12;max-width:21ch}
+.say p span{transition:opacity .35s linear}
+.js .say p span{opacity:.22}
+.js .say p span.lit{opacity:1}
+.say p span.g{color:var(--gold)}
+
+.faithband .pic{aspect-ratio:16/9;margin-top:clamp(36px,5vw,60px)}
+.people a{color:inherit}
+.people .pic{aspect-ratio:4/5;margin-bottom:18px}
+.people h3{font-size:22px}
+.people p{color:var(--muted);margin-top:4px;font-size:16px}
+
+.fest{background:var(--gold);color:var(--red-ink)}
+.fest .split .pic{aspect-ratio:4/3}
+.fest .lede{color:#4a2400}
+.fest .eyebrow{color:var(--red)!important}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0}
+.days div{background:rgba(255,255,255,.38);border-radius:18px;padding:14px 16px}
+.days b{display:block;font-size:18px}.days span{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 28px}
+.chips li{background:var(--red-ink);color:#f6e6c2;border-radius:980px;padding:7px 14px;font-size:14.5px;font-weight:500}
+
+.social{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.social a{color:inherit}
+.social h3{font-size:21px;margin:14px 0 6px}
+.social p{color:var(--muted);font-size:15.5px;line-height:1.45}
+.dot{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.dot svg{width:22px;height:22px}
+
+/* ---------- articles ---------- */
+.article{padding-block:clamp(56px,8vw,100px)}
+.article p{font-size:clamp(17px,1.5vw,19px);line-height:1.68;margin-bottom:1.1em;white-space:pre-line}
+.article h2{font-size:clamp(28px,3.6vw,40px);margin:1.8em 0 .6em}
+.article h2 small{display:block;font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:8px}
+.article h3{margin:1.7em 0 .55em}
+.article>:first-child,.article .narrow>:first-child{margin-top:0}
+.article ul{padding-left:1.2em;margin:0 0 1.1em;font-size:18px;line-height:1.7}
+blockquote{margin:1.6em 0;padding:0;font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);line-height:1.32;letter-spacing:-.005em;color:var(--ink)}
+blockquote cite{display:block;font:500 15px var(--sans);font-style:normal;color:var(--gold-lo);margin-top:12px}
+:root[data-theme=dark] blockquote cite{color:var(--gold-hi)}
+.src{font-size:14px!important;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;overflow-wrap:anywhere}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 22px 10px;margin:0 -22px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc button{flex:none;border:0;border-radius:980px;padding:9px 15px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font:500 14.5px var(--sans);cursor:pointer;transition:background-color .3s}
+.toc button:hover{background:color-mix(in srgb,var(--ink) 13%,transparent)}
+.seg{display:inline-flex;padding:4px;border-radius:980px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin-top:28px}
+.seg button{border:0;background:none;border-radius:980px;padding:10px 22px;min-height:40px;font:500 16px var(--sans);color:var(--ink);cursor:pointer;transition:background-color .35s var(--ease),box-shadow .35s}
+.seg button:hover{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;border-top:2px solid var(--gold)}
+.timeline div{padding:18px 22px 0 0;position:relative}
+.timeline div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.timeline b{display:block;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;color:var(--link);line-height:1.05}
+.timeline span{display:block;color:var(--muted);font-size:15.5px;margin-top:6px;line-height:1.45}
+figure{margin:2em 0}
+figure .pic img{aspect-ratio:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+
+/* ---------- forms, giving ---------- */
+.give{background:#0b0303;color:#f5f5f7;position:relative;overflow:hidden}
+.give .bg{position:absolute;inset:0;opacity:.5}
+.give .bg img{width:100%;height:100%;object-fit:cover}
+.give .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,3,3,.2),#0b0303 92%)}
+.give .wrap{position:relative}
+.give blockquote{color:#f5f5f7;max-width:26ch;margin-inline:auto}
+.give blockquote cite{color:var(--gold-hi)}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:-80px;position:relative;z-index:2}
+.qr{width:150px;border-radius:16px;background:#fff;padding:8px;margin:18px 0 22px}
+.form{display:grid;gap:14px}
+label{font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
+input,textarea{width:100%;font:16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;transition:border-color .3s,box-shadow .3s}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 22%,transparent);outline:none}
+textarea{min-height:140px;resize:vertical}
+.ok{display:none;color:var(--link);font-weight:500}
+.ok.show{display:block}
+.facts{display:grid;gap:24px}
+.facts b{display:block;font-size:14px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.facts p{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+
+/* ---------- next + footer ---------- */
+.next{border-top:1px solid var(--line)}
+.next a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:44px;color:var(--ink)}
+.next a:hover{text-decoration:none}
+.next small{display:block;color:var(--muted);font-size:15px}
+.next b{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em}
+.next i{font-style:normal;font-size:40px;color:var(--link);transition:transform .5s var(--ease)}
+.next a:hover i{transform:translateX(8px)}
+footer{background:var(--red-ink);color:rgba(255,255,255,.75);font-size:14px;padding-block:60px 40px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+footer img{width:64px;height:64px;border-radius:50%;margin-bottom:14px}
+footer b{color:#fff;display:block;font-size:14.5px;margin-bottom:10px;font-weight:600}
+footer a{color:rgba(255,255,255,.75);display:block;padding:3px 0}
+footer a:hover{color:#fff}
+footer .fine{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:rgba(255,255,255,.5)}
+
+/* ---------- motion ---------- */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+main{transition:opacity .28s ease}
+main.out{opacity:0}
+::view-transition-old(root){animation:vt-out .28s ease both}
+::view-transition-new(root){animation:vt-in .6s var(--ease) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+
+@media(max-width:900px){
+  .sunday,.split,.grid2,.ways{grid-template-columns:minmax(0,1fr)}
+  .grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .social{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .cols>div:first-child{grid-column:1/-1}
+  .ways{margin-top:-50px}
+  .split .shot{aspect-ratio:4/4.4}
+  .fly{display:none}
+}
+@media(max-width:560px){
+  .grid3{grid-template-columns:minmax(0,1fr)}
+  .days{grid-template-columns:minmax(0,1fr)}
+  .shot.wide{aspect-ratio:4/3.2}
+  .timeline{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .rv{opacity:1;transform:none}
+  .js .say p span{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="img/logo.webp" alt="">St. Mary &amp; St. Moses</a>
+    <nav class="links" aria-label="Main">
+      <a href="#im-new" data-r="im-new">I'm new</a>
+      <button id="whoBtn" aria-expanded="false" aria-controls="fly">Who we are</button>
+      <a href="#calendar" data-r="calendar">Calendar</a>
+      <a href="#giving" data-r="giving">Giving</a>
+      <a href="#contact" data-r="contact">Contact</a>
+    </nav>
+    <a class="btn red" href="https://youtube.com/@stmarystmoses">Watch live</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+  </div>
+</header>
+<div class="fly" id="fly">
+  <div class="wrap">
+    <div><small>Who we are</small><a href="#history">A brief history</a><a href="#faith">Our faith</a><a href="#saints">Our church saints</a><a href="#priest">Our church priest</a></div>
+    <div><small>Our shepherds</small><a href="#diocese">H.G. Bishop David</a><a href="#pope">H.H. Pope Tawadros II</a></div>
+    <div><small>Learn</small><a href="#coptic-church">The Coptic Church</a><a href="#resources">Resources</a></div>
+  </div>
+</div>
+<div class="sheet" id="sheet">
+  <a href="#home">Home</a><a href="#im-new">I'm new</a>
+  <small>Who we are</small>
+  <a class="sm" href="#history">A brief history</a><a class="sm" href="#faith">Our faith</a><a class="sm" href="#saints">Our church saints</a><a class="sm" href="#priest">Our church priest</a><a class="sm" href="#diocese">H.G. Bishop David</a><a class="sm" href="#pope">H.H. Pope Tawadros II</a><a class="sm" href="#coptic-church">The Coptic Church</a><a class="sm" href="#resources">Resources</a>
+  <small>Visit</small>
+  <a href="#calendar">Calendar</a><a href="#giving">Giving</a><a href="#contact">Contact</a>
+</div>
+
+<main id="main"><div class="band center"><p class="lede">Loading St. Mary &amp; St. Moses…</p></div></main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="img/logo.webp" alt="St. Mary and St. Moses Coptic Orthodox Church logo"><b>St. Mary &amp; St. Moses Coptic Orthodox Church</b>350 Wheatfield St<br>North Tonawanda, NY 14120<br><a href="mailto:stmarystmoses@gmail.com">stmarystmoses@gmail.com</a></div>
+      <div><b>Visit</b><a href="#im-new">I'm new</a><a href="#calendar">Calendar</a><a href="#contact">Contact</a><a href="https://www.google.com/maps/dir//350+Wheatfield+St,+North+Tonawanda,+NY+14120">Directions</a></div>
+      <div><b>Who we are</b><a href="#history">History</a><a href="#faith">Our faith</a><a href="#saints">Saints</a><a href="#priest">Our priest</a><a href="#resources">Resources</a></div>
+      <div><b>Connect</b><a href="https://youtube.com/@stmarystmoses">YouTube</a><a href="https://instagram.com/stmarystmosesbuffalo">Instagram</a><a href="https://www.facebook.com/smsmcoc/">Facebook</a><a href="#giving">Giving</a></div>
+    </div>
+    <p class="fine">Redesign concept for stmarystmoses.com, using the parish's own photographs and words.</p>
+  </div>
+</footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img = (f, alt, cls = '', eager) => `<img src="img/${f}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ''}>`;
+const MAPS = 'https://www.google.com/maps/dir//350+Wheatfield+St,+North+Tonawanda,+NY+14120';
+const YT = 'https://youtube.com/@stmarystmoses';
+let C = {};
+
+const blocks = list => list.map(b => {
+  if (b.t === 'h') return `<h2${b.id ? ` id="${b.id}"` : ''}>${esc(b.x)}${b.sub ? `<small>${esc(b.sub)}</small>` : ''}</h2>`;
+  if (b.t === 'h3') return `<h3>${esc(b.x)}</h3>`;
+  if (b.t === 'q') return `<blockquote>${esc(b.x)}${b.c ? `<cite>${esc(b.c)}</cite>` : ''}</blockquote>`;
+  if (b.t === 'ul') return `<ul>${b.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
+  if (b.t === 'src') return `<p class="src">${b.href ? `<a href="${esc(b.href)}">${esc(b.x)}</a>` : esc(b.x)}</p>`;
+  return `<p>${esc(b.x)}</p>`;
+}).join('');
+
+const phero = ({eyebrow, title, lede, pic, alt, center = true, extra = ''}) => `
+  <section class="phero${center ? ' center' : ''}"><div class="wrap">
+    ${eyebrow ? `<p class="eyebrow rv">${esc(eyebrow)}</p>` : ''}
+    <h1 class="rv" style="--d:.06s">${title}</h1>
+    ${lede ? `<p class="lede rv" style="--d:.12s">${lede}</p>` : ''}
+    ${extra}
+    ${pic ? `<div class="shot wide grow rv" style="--d:.18s">${img(pic, alt, '', true)}</div>` : ''}
+  </div></section>`;
+
+const sphero = ({eyebrow, title, lede, pic, alt, cap}) => `
+  <section class="phero"><div class="wrap split">
+    <div>
+      <p class="eyebrow rv">${esc(eyebrow)}</p>
+      <h1 class="rv" style="--d:.06s">${title}</h1>
+      ${lede ? `<p class="lede rv" style="--d:.12s">${lede}</p>` : ''}
+    </div>
+    <div class="rv" style="--d:.16s"><div class="shot">${img(pic, alt, '', true)}</div>${cap ? `<p class="cap">${esc(cap)}</p>` : ''}</div>
+  </div></section>`;
+
+const next = (r, small, title) => `<section class="next"><div class="wrap"><a href="#${r}"><span><small>${small}</small><b>${title}</b></span><i aria-hidden="true">›</i></a></div></section>`;
+
+const shepherds = skip => {
+  const all = [
+    ['priest', 'fr-mark.webp', 'Father Mark Iskander', 'Our church priest, ordained in 2008'],
+    ['diocese', 'bishop.webp', 'H.G. Bishop David', 'Bishop of the Diocese of New York & New England'],
+    ['pope', 'pope.webp', 'H.H. Pope Tawadros II', '118th Pope of Alexandria']
+  ].filter(p => p[0] !== skip);
+  return `<div class="${all.length === 3 ? 'grid3' : 'grid2'} people">${all.map((p, i) => `<a href="#${p[0]}" class="rv" style="--d:${i * .08}s"><div class="pic">${img(p[1], p[2])}</div><h3>${p[2]}</h3><p>${p[3]}</p></a>`).join('')}</div>`;
+};
+
+const SUNDAY = [
+  ['Divine Liturgy', '8:30 AM', 'In person, and live-streamed on our YouTube channel.'],
+  ['Lunch & fellowship', 'After liturgy', 'Downstairs in the cafeteria.'],
+  ['Sunday School', '12:00 PM', 'For kids from pre-school through high school.']
+];
+const WEEK = [
+  ['Wednesday', 'Liturgy', '6:00 AM', 'Start your day with Christ before school or work. Most weeks, with exceptions through the year.', 'iconostasis.webp'],
+  ['Thursday', 'Youth Meeting', '7:30 PM', 'A weekly splash of inspiration on relevant topics for youth today.', 'youth.webp'],
+  ['Saturday', 'Hymns class', '6:00 PM', 'Kids learn the hymns and praises we say in the Church.', 'blessing.webp'],
+  ['Saturday', 'Vespers & Tasbeha', '7:00 PM', 'Vespers and Midnight Praises, with Confession, to prepare for the Sunday Liturgy.', 'altar.webp']
+];
+const DISHES = ['Koushary','Moussaka','Mac bechamel','Grape leaves','Shawarma','Kofta','Tawook','Falafel','Hawawshi','Ful medames','Baba ganoush','Baklava','Konafa','Basbosa','Karkade','Sobia'];
+const ICONS = {
+  yt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9L15.6 12z"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.3V2.1L14 2c-3.5 0-4.3 2.6-4.3 4.3v2.2H7.6v3.8h2.1V22H14v-9.7h2.9l.4-3.8z"/></svg>',
+  ev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
+};
+const scheduleList = () => `<ul class="slist">${[...SUNDAY.map(s => ['Sunday · ' + s[0], s[1], s[2]]), ...WEEK.map(w => [w[0] + ' · ' + w[1], w[2], w[3]])].map(s => `<li><b>${s[0]}</b><span>${s[1]}</span><small>${s[2]}</small></li>`).join('')}</ul>`;
+
+const PAGES = {
+home: {title: 'SMSM Church', render: () => `
+  <section class="hero" id="hero" data-dark>
+    <div class="ph" id="heroPh">${img('hero-sanctuary.webp', 'The sanctuary of St. Mary and St. Moses, looking toward the iconostasis', '', true)}</div>
+    <div class="wrap copy" id="heroCopy">
+      <p class="where rv">St. Mary &amp; St. Moses Coptic Orthodox Church</p>
+      <h1 class="rv" style="--d:.08s">Coming together under the Coptic Orthodox faith as one family.</h1>
+      <div class="row rv" style="--d:.16s"><a class="btn gold" href="#im-new">Join us Sunday</a><a class="btn ghost" href="#calendar">Announcements</a></div>
+    </div>
+    <span class="scrollcue" aria-hidden="true"></span>
+  </section>
+
+  <section class="band intro"><div class="wrap">
+    <p class="rv">We are an Oriental Orthodox Christian Church. <span>All are welcome to attend services, and learn more about the ancient apostolic Christian faith of Jesus Christ.</span></p>
+  </div></section>
+
+  <section class="band alt" style="padding-top:clamp(64px,8vw,110px)"><div class="wrap sunday">
+    <div>
+      <p class="eyebrow rv">Join us</p>
+      <h2 class="rv" style="--d:.05s">Every Sunday.</h2>
+      <div class="time rv" style="--d:.1s"><b>8:30</b><span>AM</span></div>
+      <ul class="slist rv" style="--d:.14s">${SUNDAY.map(s => `<li><b>${s[0]}</b><span>${s[1]}</span><small>${s[2]}</small></li>`).join('')}</ul>
+      <div class="row rv" style="--d:.18s"><a class="btn red" href="#im-new">Plan your first visit</a><a class="more" href="${YT}">Watch live on YouTube</a></div>
+    </div>
+    <div class="pic rv" style="--d:.1s">${img('liturgy.webp', 'Sunday liturgy at St. Mary and St. Moses')}</div>
+  </div></section>
+
+  <section class="band alt" style="padding-top:0">
+    <div class="wrap head"><h2 class="rv">Throughout the week.</h2><div class="arrows"><button data-rail="-1" aria-label="Previous">‹</button><button data-rail="1" aria-label="Next">›</button></div></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Weekly services, swipe for more">${WEEK.map((w, i) => `<article class="tile rv" style="--d:${i * .07}s">${img(w[4], w[1])}<div class="t"><small>${w[0]}</small><h3>${w[1]}</h3><p>${w[3]}</p></div><span class="when">${w[2]}</span></article>`).join('')}</div>
+    <div class="wrap"><p class="note">Changes and exceptions are posted in the <a href="#calendar">weekly announcements</a>.</p></div>
+  </section>
+
+  <section class="say band" aria-label="Our parish"><div class="wrap"><p id="say">A small church with a big heart. <span class="g">Over fourteen diverse nationalities coming together under the Coptic faith as one family.</span></p></div></section>
+
+  <section class="band faithband"><div class="wrap center">
+    <p class="eyebrow rv">Our faith</p>
+    <h2 class="rv" style="--d:.05s">An ancient faith with young origins.</h2>
+    <p class="lede rv" style="--d:.1s">The Coptic Church was founded by St. Mark the Evangelist in Alexandria, Egypt, around 43 A.D.</p>
+    <div class="row rv" style="--d:.14s;margin-top:22px"><a class="more" href="#faith">Find out more</a><a class="more" href="#saints">Our church saints</a></div>
+    <div class="pic grow rv">${img('holy-family.webp', 'Painting of the Holy Family entering Egypt')}</div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap">
+    <div class="head" style="margin-bottom:40px"><h2 class="rv">Our shepherds.</h2><a class="more rv" href="#history">A brief history of SMSM</a></div>
+    ${shepherds()}
+  </div></section>
+
+  <section class="band fest"><div class="wrap split">
+    <div class="pic rv">${img('festival.webp', 'The Egyptian Festival tents outside the church')}</div>
+    <div>
+      <p class="eyebrow rv">Every summer</p>
+      <h2 class="rv" style="--d:.05s">The Egyptian Festival.</h2>
+      <p class="lede rv" style="--d:.1s">It all started in 2008, when we wanted to share our Coptic church, faith and culture with you. Held in celebration of St. Mary's feast, it has become a local staple in Buffalo.</p>
+      <div class="days rv" style="--d:.14s"><div><b>Friday</b><span>3 – 9 PM</span></div><div><b>Saturday</b><span>11 AM – 9 PM</span></div><div><b>Sunday</b><span>12 – 8 PM</span></div></div>
+      <ul class="chips rv" style="--d:.18s">${DISHES.map(d => `<li>${d}</li>`).join('')}</ul>
+      <a class="btn red rv" href="https://www.facebook.com/share/1EE6B2d4Us/">Festival event page</a>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2 class="rv">Connect with our community.</h2>
+    <div class="social">
+      ${[['yt', '#ff0000', 'YouTube', 'Watch the Divine Liturgy, homilies, and special services.', YT],
+         ['ig', '#c13584', 'Instagram', 'Community photographs, event highlights, and daily inspiration.', 'https://instagram.com/stmarystmosesbuffalo'],
+         ['fb', '#1877f2', 'Facebook', 'Announcements, event updates, and community news each week.', 'https://www.facebook.com/smsmcoc/'],
+         ['ev', 'var(--red)', 'Festival event', 'Information about the 17th annual Egyptian Festival.', 'https://www.facebook.com/share/1EE6B2d4Us/']]
+        .map((s, i) => `<a class="card lift rv" style="--d:${i * .06}s" href="${s[4]}"><span class="dot" style="background:${s[1]}">${ICONS[s[0]]}</span><h3>${s[2]}</h3><p>${s[3]}</p></a>`).join('')}
+    </div>
+  </div></section>`},
+
+'im-new': {title: "I'm new", render: () => `
+  ${phero({eyebrow: 'Plan a visit', title: 'We’re glad you’re here.', lede: 'We’d love to help you plan a visit or take a next step.', pic: 'interior-wide.webp', alt: 'Inside the church during a service'})}
+  <section class="band"><div class="wrap grid3">
+    ${[['The Liturgy', 'Our liturgy begins at 8:30 a.m. and is held at 350 Wheatfield St, North Tonawanda, NY 14120. The Liturgy is comprised of prayers, scripture readings, Gospel readings, a sermon, and Holy Communion.', 'liturgy.webp', '<a class="more" href="#resources">Resources for the liturgy</a>'],
+       ['After the Liturgy', 'After the liturgy, we will head downstairs to the cafeteria to share a meal and coffee. This is a time for fellowship and meeting with others in the congregation.', 'congregation.webp', ''],
+       ['Sunday School', 'While you are enjoying food and fellowship in the cafeteria, your children can attend our Sunday School Program starting at around noon, for kids ages pre-school through high school.', 'sunday-school.webp', '']]
+      .map((c, i) => `<div class="lift rv" style="--d:${i * .08}s"><div class="pic" style="aspect-ratio:4/3;margin-bottom:22px">${img(c[2], c[0])}</div><h3>${c[0]}</h3><p style="color:var(--muted);margin:10px 0 12px">${c[1]}</p>${c[3]}</div>`).join('')}
+  </div></section>
+  <section class="band alt"><div class="wrap split">
+    <div>
+      <p class="eyebrow rv">Location</p>
+      <h2 class="rv" style="--d:.05s">Saint Mary and St Moses Coptic Orthodox Church.</h2>
+      <div class="facts rv" style="--d:.1s;margin:34px 0 30px"><div><b>Address</b><p>350 Wheatfield St<br>North Tonawanda, NY 14120</p></div><div><b>Email</b><p><a href="mailto:stmarystmoses@gmail.com">stmarystmoses@gmail.com</a></p></div></div>
+      <div class="row rv" style="--d:.14s"><a class="btn red" href="${MAPS}">Get directions</a><a class="more" href="${YT}">Watch live on YouTube</a></div>
+    </div>
+    <div class="pic rv" style="aspect-ratio:4/3">${img('aerial.webp', 'Aerial view of the church on Wheatfield Street')}</div>
+  </div></section>
+  ${next('calendar', 'Next', 'Announcements & calendar')}`},
+
+history: {title: 'A Brief History of SMSM', render: () => `
+  ${phero({eyebrow: 'Who we are', title: 'A brief history of St. Mary &amp; St. Moses.', lede: 'A small church with a big heart.', pic: 'aerial.webp', alt: 'Aerial view of St. Mary and St. Moses Coptic Orthodox Church'})}
+  <section class="wrap"><div class="timeline">
+    ${[['2003', 'A handful of families acquire the church building, with the guidance of H.G. Bishop David.'],
+       ['2008', 'Father Mark is ordained by H.H. Pope Shenouda III on November 11.'],
+       ['2008', 'The first Egyptian Festival shares our church, faith and culture with Buffalo.'],
+       ['2018', 'H.H. Pope Tawadros II visits in September and consecrates the altar.']]
+      .map((t, i) => `<div class="rv" style="--d:${i * .08}s"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}
+  </div></section>
+  <section class="article"><div class="narrow">
+    ${blocks(C.history.slice(0, 2))}
+    <figure class="rv"><div class="pic">${img('icon-christ.webp', 'Father Mark before an icon of Christ')}</div></figure>
+    ${blocks(C.history.slice(2))}
+  </div></section>
+  ${next('faith', 'Next', 'Our faith')}`},
+
+faith: {title: 'Our Faith', render: () => `
+  ${phero({eyebrow: 'Our faith', title: '“Blessed is Egypt my people.”', lede: 'The Coptic Church was founded by St. Mark the Evangelist (author of the Gospel of Mark) in the city of Alexandria, Egypt, approximately 43 A.D.', pic: 'holy-family.webp', alt: 'Painting of the Holy Family entering Egypt'})}
+  <section class="band"><div class="wrap split">
+    <div class="center rv"><img src="img/coptic-cross.webp" alt="The Coptic cross" loading="lazy" style="width:min(320px,70%);margin:0 auto"><p class="cap">${esc(C.copticChurch.cross)}</p></div>
+    <div>
+      <p class="lede rv" style="color:var(--ink)">St. Mark is the first Pope of the Coptic Orthodox faith. The church adheres to the Nicene Creed established by St. Athanasius “the defender of the faith” (296–373 A.D.), the twentieth Pope of the Coptic Church.</p>
+      <div class="row rv" style="--d:.1s;margin-top:28px"><a class="btn red" href="#coptic-church">Read the in-depth history</a><a class="more" href="#saints">Our church saints</a></div>
+    </div>
+  </div></section>
+  <section class="band alt"><div class="wrap">
+    <h2 class="rv" style="margin-bottom:40px">The shepherds of our church.</h2>
+    ${shepherds()}
+  </div></section>
+  ${next('saints', 'Next', 'Our church saints')}`},
+
+'coptic-church': {title: 'The Coptic Church', render: () => `
+  ${phero({eyebrow: 'The Coptic Church', title: 'Blessed is Egypt my people.', lede: esc(C.copticChurch.intro[0].x), pic: 'censers.webp', alt: 'Censers and incense smoke at the altar'})}
+  <section class="article"><div class="narrow">
+    <nav class="toc" aria-label="Sections">${C.copticChurch.toc.map((t, i) => `<button data-jump="s${i}">${esc(t)}</button>`).join('')}</nav>
+    <div style="margin-top:20px">${blocks(C.copticChurch.body)}</div>
+  </div></section>
+  ${next('saints', 'Next', 'Our church saints')}`},
+
+saints: {title: 'Our Church Saints', render: () => `
+  ${phero({eyebrow: 'Our church saints', title: 'St. Mary &amp; St. Moses.', lede: esc(C.saints.intro), pic: 'saints-icons.webp', alt: 'Icons of St. Mary with the Christ child and St. Moses the Black',
+    extra: `<div class="seg rv" style="--d:.16s" role="group" aria-label="Jump to"><button data-jump="mary">St. Mary</button><button data-jump="moses">St. Moses</button></div>`})}
+  <section class="article"><div class="narrow">
+    <h2 id="mary">St. Mary, the Theotokos</h2>
+    ${blocks(C.saints.mary)}
+    <h2 id="moses" style="margin-top:2.4em">St. Moses the Black</h2>
+    ${blocks(C.saints.moses)}
+  </div></section>
+  ${next('priest', 'Next', 'Our church priest')}`},
+
+priest: {title: 'Our Church Priest', render: () => `
+  ${sphero({eyebrow: 'Our church priest', title: 'Father Mark Iskander.', lede: 'Serving St. Mary &amp; St. Moses since his ordination on November 11, 2008.', pic: 'fr-mark.webp', alt: 'Father Mark Iskander'})}
+  <section class="article"><div class="narrow">${blocks(C.priest)}</div></section>
+  <section class="band alt"><div class="wrap"><h2 class="rv" style="margin-bottom:40px">Our shepherds.</h2>${shepherds('priest')}</div></section>
+  ${next('diocese', 'Next', 'H.G. Bishop David')}`},
+
+diocese: {title: 'The Coptic Diocese of NY & NE', render: () => `
+  ${sphero({eyebrow: 'The Coptic Diocese of New York & New England', title: 'H.G. Bishop David.', lede: 'The first Shepherd and Diocesan Bishop of the Coptic Orthodox Diocese of New York and New England.', pic: 'bishop.webp', alt: 'His Grace Bishop David', cap: C.diocese.caption})}
+  <section class="article"><div class="narrow">
+    ${blocks(C.diocese.body)}
+    <figure class="rv"><img src="img/diocese-logo.webp" alt="Logo of the Coptic Orthodox Diocese of New York and New England" loading="lazy" style="width:min(260px,60%)"><figcaption>Diocese logo</figcaption></figure>
+    <div class="row">${C.diocese.links.map(l => `<a class="more" href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div>
+  </div></section>
+  ${next('pope', 'Next', 'H.H. Pope Tawadros II')}`},
+
+pope: {title: 'The Coptic Pope', render: () => `
+  ${sphero({eyebrow: 'The Coptic Pope', title: 'H.H. Pope Tawadros II.', lede: 'The 118th Pope of Alexandria and Patriarch of the See of St. Mark.', pic: 'pope.webp', alt: 'His Holiness Pope Tawadros II', cap: C.pope.caption})}
+  <section class="article"><div class="narrow">
+    ${blocks(C.pope.body)}
+    <div class="row">${C.pope.links.map(l => `<a class="more" href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div>
+  </div></section>
+  ${next('history', 'Back to', 'A brief history of SMSM')}`},
+
+calendar: {title: 'Announcements & Calendar', render: () => `
+  ${phero({eyebrow: 'Calendar', title: 'Announcements &amp; calendar.', lede: 'This week’s announcements and every service, in one place.'})}
+  <section class="band" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap split" style="align-items:start">
+    <div class="card rv"><p class="eyebrow">This week</p><img src="img/announcements.webp" alt="This week's announcements" loading="lazy" style="border-radius:14px;width:100%"></div>
+    <div>
+      <h2 class="rv">Weekly services.</h2>
+      <div class="rv" style="--d:.08s">${scheduleList()}</div>
+      <div class="row rv" style="--d:.12s">
+        <a class="btn red" href="https://calendar.google.com/calendar/embed?src=stmarystmoses%40gmail.com&amp;ctz=America%2FNew_York">Open in Google Calendar</a>
+        <a class="btn line" href="https://calendar.google.com/calendar/render?cid=stmarystmoses%40gmail.com">Add to Google Calendar</a>
+        <a class="more" href="webcal://calendar.google.com/calendar/ical/stmarystmoses%40gmail.com/public/basic.ics">Subscribe via iCal (Apple / Outlook)</a>
+      </div>
+      <p class="note" style="margin-top:18px">On the live site, the full Google Calendar stays embedded on this page. Questions: stmarystmoses@gmail.com</p>
+    </div>
+  </div></section>
+  ${next('giving', 'Next', 'Giving')}`},
+
+giving: {title: 'Giving', render: () => `
+  <section class="give band" data-dark style="padding-top:clamp(120px,15vw,190px);padding-bottom:clamp(120px,14vw,180px)">
+    <div class="bg">${img('candles.webp', '', '', true)}</div>
+    <div class="wrap center">
+      <p class="eyebrow rv" style="color:var(--gold-hi)">Giving</p>
+      <h1 class="rv" style="--d:.06s">Support our parish.</h1>
+      <blockquote class="rv" style="--d:.12s;margin-top:34px">“So let each one give as he purposes in his heart, not grudgingly or of necessity; for God loves a cheerful giver.”<cite>2 Corinthians 9:7</cite></blockquote>
+    </div>
+  </section>
+  <section style="padding-bottom:clamp(72px,9vw,120px)"><div class="wrap ways">
+    <div class="card rv">
+      <p class="eyebrow">Preferred</p><h2 style="font-size:clamp(28px,3.4vw,38px)">Zelle.</h2>
+      <p style="color:var(--muted);margin-top:10px">Scan the code in your banking app, or tap below.</p>
+      <img class="qr" src="img/zelle-qr.webp" alt="Zelle QR code for donations" loading="lazy">
+      <a class="btn red" href="https://enroll.zellepay.com/qr-codes?data=ewogICJ0b2tlbiIgOiAic3RtYXJ5bW9zZXNAeWFob28uY29tIiwKICAiYWN0aW9uIiA6ICJwYXltZW50IiwKICAibmFtZSIgOiAiQ09QVElDIENIVVJDSCBPRiBTVCBNQVJZIEFORCBTVCBNT1NFUyIKfQ==">Give with Zelle</a>
+      <p class="note" style="margin-top:16px">If the QR code does not work, Zelle to: Stmarymoses@yahoo.com</p>
+    </div>
+    <div class="card rv" style="--d:.08s">
+      <p class="eyebrow">Card or bank</p><h2 style="font-size:clamp(28px,3.4vw,38px)">PayPal.</h2>
+      <p style="color:var(--muted);margin:10px 0 26px">Give securely with PayPal, by card or bank account.</p>
+      <a class="btn line" href="https://www.paypal.com/donate?token=uF11SOIt9_sWb-1IFpJuirRdCKduO6QCbQ6fa8N8jVswP2WW4HoUzr8ElGExkEnAWj2O4zLAA4bkJZOv">Give with PayPal</a>
+      <blockquote style="font-size:20px;margin-top:34px">“He who sows sparingly will also reap sparingly, and he who sows bountifully will also reap bountifully.”<cite>2 Corinthians 9:6</cite></blockquote>
+    </div>
+  </div></section>
+  ${next('contact', 'Next', 'Contact')}`},
+
+contact: {title: 'Contact', render: () => `
+  ${phero({eyebrow: 'Contact', title: 'Have a question, comment or concern?', lede: 'Reach out to us. We’ll be sure to review your message and respond as soon as we can.', center: false})}
+  <section class="band" style="padding-top:clamp(40px,5vw,70px)"><div class="wrap split" style="align-items:start">
+    <form class="card form rv" id="cform">
+      <div class="grid2"><div><label for="fn">First name</label><input id="fn" autocomplete="given-name"></div><div><label for="ln">Last name</label><input id="ln" autocomplete="family-name"></div></div>
+      <div><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></div>
+      <div><label for="msg">Message</label><textarea id="msg" required></textarea></div>
+      <div class="row"><button class="btn red" type="submit">Send message</button><p class="ok" id="ok" role="status">Preview only: nothing was sent. On the live site this is your Squarespace form.</p></div>
+    </form>
+    <div>
+      <div class="facts rv" style="--d:.08s"><div><b>Address</b><p>350 Wheatfield St<br>North Tonawanda, NY 14120</p></div><div><b>Email</b><p><a href="mailto:stmarystmoses@gmail.com">stmarystmoses@gmail.com</a></p></div></div>
+      <a class="btn line rv" style="--d:.12s;margin-top:28px" href="${MAPS}">Get directions</a>
+      <blockquote class="rv" style="--d:.16s;margin-top:44px">“Bear with each other and forgive one another if any of you has a grievance against someone. Forgive as the Lord forgave you. And over all these virtues put on love, which binds them all together in perfect unity.”<cite>Colossians 3:13–14</cite></blockquote>
+    </div>
+  </div></section>`},
+
+resources: {title: 'Resources', render: () => `
+  ${phero({eyebrow: 'Resources', title: 'Meditations, verses and help for the liturgy.', lede: 'Here you will find a collection of meditations, Bible verses, and other resources.'})}
+  <section class="band" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap">
+    <h2 class="rv">The Coptic Liturgy.</h2>
+    <p class="lede rv" style="--d:.05s;margin:14px 0 40px">Resources to help those newer to the Orthodox Church understand and feel comfortable during the liturgy.</p>
+    <div class="grid2">
+      <div class="card rv">
+        <img src="img/coptic-reader.gif" alt="Coptic Reader app icon" loading="lazy" style="width:76px;border-radius:18px;margin-bottom:18px">
+        <h3>Coptic Reader</h3>
+        <p style="color:var(--muted);margin:10px 0 20px">${esc(C.copticReader)}</p>
+        <div class="row"><a class="btn red" href="https://itunes.apple.com/us/app/coptic-reader/id649434138?mt=8&amp;uo=4">App Store</a><a class="btn line" href="https://play.google.com/store/apps/details?id=com.app.copticreader">Google Play</a></div>
+        <p class="note" style="margin-top:14px">Adapted from suscopts.org/coptic-reader</p>
+      </div>
+      <div class="card rv" style="--d:.08s">
+        <h3>Liturgy map and ten things to know</h3>
+        <p style="color:var(--muted);margin:10px 0 22px">A map laying out the liturgy in a clear and understandable way, and 10 things I wish I had known before entering an Orthodox Church. Both come free from STSA Ministries.</p>
+        <div class="facts"><a class="more" href="https://www.stsaministries.org/_files/ugd/1b7d19_c55cf4da89704177a4a22e584cb77f1b.pdf">Liturgy map (PDF)</a><a class="more" href="https://www.stsaministries.org/_files/ugd/1b7d19_5114add15b0846e1bffc926b68da8e5c.pdf">10 things to know (PDF)</a><a class="more" href="https://www.stsaministries.org/">STSA Ministries</a></div>
+      </div>
+    </div>
+  </div></section>
+  <section class="band alt"><div class="wrap split">
+    <div class="pic rv" style="aspect-ratio:4/5">${img('storm.webp', 'Christ calming the raging sea')}</div>
+    <div>
+      <p class="eyebrow rv">Meditations</p>
+      <h2 class="rv" style="--d:.05s">${esc(C.meditation.title)}.</h2>
+      <p class="lede rv" style="--d:.1s;margin-top:12px">${esc(C.meditation.sub)}</p>
+    </div>
+  </div></section>
+  <section class="article"><div class="narrow">${blocks(C.meditation.body)}<h3>More is coming soon…</h3></div></section>`}
+};
+
+const nav = $('#nav'), fly = $('#fly'), whoBtn = $('#whoBtn'), burger = $('#burger'), main = $('#main');
+const setFly = open => { fly.classList.toggle('open', open); whoBtn.setAttribute('aria-expanded', open); };
+whoBtn.addEventListener('click', () => setFly(!fly.classList.contains('open')));
+whoBtn.addEventListener('mouseenter', () => matchMedia('(hover:hover)').matches && setFly(true));
+fly.addEventListener('mouseleave', () => setFly(false));
+nav.addEventListener('mouseleave', e => { if (!fly.contains(e.relatedTarget)) setFly(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { setFly(false); setMenu(false); } });
+const setMenu = open => { document.body.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); };
+burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+
+let revealer = null, words = [], route = '';
+const observe = () => {
+  revealer?.disconnect();
+  const items = main.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+  revealer = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); } }), {rootMargin: '0px 0px -6% 0px', threshold: 0.1});
+  items.forEach(el => revealer.observe(el));
+};
+
+const prepSay = () => {
+  words = [];
+  const say = $('#say');
+  if (!say) return;
+  [...say.childNodes].forEach(n => {
+    const gold = n.nodeType === 1, frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t => {
+      if (!t.trim()) { frag.append(t); return; }
+      const s = document.createElement('span'); s.textContent = t; if (gold) s.className = 'g'; words.push(s); frag.append(s);
+    });
+    n.replaceWith(frag);
+  });
+  if (reduce) words.forEach(w => w.classList.add('lit'));
+};
+
+let ticking = false;
+const frame = () => {
+  ticking = false;
+  const y = scrollY, vh = innerHeight;
+  const hero = $('#hero'), dark = main.querySelector('[data-dark]');
+  nav.classList.toggle('over', !!dark && y < dark.offsetHeight - 60 && !document.body.classList.contains('menu-open'));
+  if (reduce) return;
+  if (hero) {
+    const p = Math.min(Math.max(y / hero.offsetHeight, 0), 1);
+    $('#heroPh').style.transform = `translateY(${p * 22}%) scale(${1.06 - p * 0.06})`;
+    const c = $('#heroCopy'); c.style.transform = `translateY(${-p * 70}px)`; c.style.opacity = String(Math.max(1 - p * 1.7, 0));
+  }
+  main.querySelectorAll('.grow').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top > vh || r.bottom < 0) return;
+    const p = Math.min(Math.max((vh - r.top) / (vh * 0.9), 0), 1);
+    el.style.transform = `scale(${0.9 + p * 0.1})`;
+  });
+  if (words.length) {
+    const r = $('#say').getBoundingClientRect();
+    const q = Math.min(Math.max((vh * 0.85 - r.top) / (r.height + vh * 0.3), 0), 1);
+    const n = Math.round(q * words.length);
+    words.forEach((w, i) => w.classList.toggle('lit', i < n));
+  }
+};
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+addEventListener('scroll', onScroll, {passive: true});
+addEventListener('resize', onScroll);
+
+main.addEventListener('click', e => {
+  const j = e.target.closest('[data-jump]');
+  if (j) document.getElementById(j.dataset.jump)?.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+  const a = e.target.closest('[data-rail]');
+  if (a) { const rail = $('#rail'); rail.scrollBy({left: Number(a.dataset.rail) * (rail.firstElementChild.offsetWidth + 20), behavior: reduce ? 'auto' : 'smooth'}); }
+});
+main.addEventListener('keydown', e => {
+  if (e.target.id !== 'rail') return;
+  if (e.key === 'ArrowRight') e.target.scrollBy({left: 320, behavior: 'smooth'});
+  if (e.key === 'ArrowLeft') e.target.scrollBy({left: -320, behavior: 'smooth'});
+});
+main.addEventListener('submit', e => { e.preventDefault(); $('#ok')?.classList.add('show'); });
+
+const paint = r => {
+  main.innerHTML = PAGES[r].render();
+  document.title = (r === 'home' ? '' : PAGES[r].title + ' — ') + 'SMSM Church';
+  scrollTo(0, 0);
+  document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === r));
+  prepSay(); observe(); frame(); restore();
+};
+const go = () => {
+  const r = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
+  setFly(false); setMenu(false);
+  if (r === route) return;
+  const first = !route; route = r;
+  if (first || reduce) { paint(r); return; }
+  if (document.startViewTransition) { document.startViewTransition(() => paint(r)); return; }
+  main.classList.add('out');
+  setTimeout(() => { paint(r); main.classList.remove('out'); }, 280);
+};
+addEventListener('hashchange', go);
+
+let saved = {};
+const fields = () => Object.fromEntries([...main.querySelectorAll('input,textarea')].map(e => [e.id, e.value]));
+const restore = () => Object.entries(saved).forEach(([id, v]) => { const e = document.getElementById(id); if (e && !e.value) e.value = v; });
+window.claude?.hot?.snapshot?.(() => ({f: {...saved, ...fields()}}));
+main.addEventListener('input', () => { saved = {...saved, ...fields()}; });
+const start = data => { saved = data?.f || {}; fetch('content.json').then(r => r.json()).then(d => { C = d; go(); restore(); })
+  .catch(() => { main.innerHTML = '<div class="band center"><p class="lede">The page content could not load. Please reload.</p></div>'; }); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+
+</body>
+</html>

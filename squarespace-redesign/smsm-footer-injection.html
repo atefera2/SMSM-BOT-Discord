@@ -16,7 +16,8 @@
 
   function start() {
     var header = document.getElementById('header');
-    var first = document.querySelector('#sections .page-section');
+    var SECTIONS = '#sections .page-section, #page section[data-section-theme]';
+    var first = document.querySelector(SECTIONS);
 
     // Header turns to frosted glass after the first section
     function onScroll() {
@@ -37,7 +38,7 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
 
-    document.querySelectorAll('#sections .page-section').forEach(function (section, s) {
+    document.querySelectorAll(SECTIONS).forEach(function (section, s) {
       if (s === 0) return;                               // keep the first screen instant
       var blocks = section.querySelectorAll('.fe-block, .sqs-block:not(.fe-block .sqs-block), .list-item');
       blocks.forEach(function (el, i) {

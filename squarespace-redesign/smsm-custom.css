@@ -1,20 +1,18 @@
 /* ==========================================================================
    St. Mary & St. Moses: minimal, Apple-style polish for Squarespace 7.1
-   Paste ALL of this into: Website > Pages > Custom Code > Custom CSS
-   (older dashboards: Design > Custom CSS). Works on every Squarespace plan.
-
-   Colours: set the five palette colours in Site Styles first (see README).
-   The values below only drive the extra polish. If your exact red and gold
-   differ, change them here once.
+   REPLACE everything currently in: Website > Pages > Custom Code > Custom CSS
+   (older dashboards: Design > Custom CSS) with this file. It already includes
+   the maroon buttons and gold accents from the old Custom CSS, so nothing is
+   lost. Works on every Squarespace plan, and styles every page of the site.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alice&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --smsm-red: #8f1d24;
-  --smsm-red-deep: #6b1117;
-  --smsm-gold: #c9a24f;
-  --smsm-gold-hi: #e8cf8f;
+  --smsm-red: #800000;       /* the site's maroon */
+  --smsm-red-deep: #5c0000;  /* maroon hover */
+  --smsm-gold: #c5972c;      /* the site's gold */
+  --smsm-gold-hi: #e3c179;
   --smsm-ink: #1d1d1f;
   --smsm-muted: #6e6e73;
   --smsm-ease: cubic-bezier(.16, 1, .3, 1);
@@ -35,10 +33,25 @@ h1, h2, h3, h4,
   letter-spacing: -0.022em !important;
   line-height: 1.07 !important;
 }
-p, li, .header-nav-item a, .sqs-block-button-element, .sqs-button-element--primary {
+p, li, .sqs-block-button-element, .sqs-button-element--primary,
+.header-nav-item a, .header-nav-folder-title, .header-nav-folder-title-text,
+.header-nav-folder-item a, .header-menu-nav-item a {
   font-family: var(--smsm-sans) !important;
 }
-.sqs-html-content p { line-height: 1.5; }
+/* Apple-style menu labels: sentence case, no tracking */
+.header-nav-item a, .header-nav-folder-title, .header-nav-folder-title-text {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.sqs-html-content p { line-height: 1.55; }
+/* retire the old gold underline under every H2 */
+h2 { border-bottom: 0 !important; display: block !important; padding-bottom: 0 !important; }
+/* scripture and quotes keep a serif voice */
+blockquote, .sqs-block-quote blockquote {
+  font-family: "Alice", Georgia, serif !important;
+  font-size: clamp(22px, 2.6vw, 30px) !important;
+  line-height: 1.35 !important;
+}
 
 /* ---------- Header: frosted glass, thin, quiet ---------- */
 #header .header-announcement-bar-wrapper {
@@ -60,6 +73,24 @@ p, li, .header-nav-item a, .sqs-block-button-element, .sqs-button-element--prima
 }
 .header-nav-item a:hover { opacity: 1; }
 .header-nav-item--active a { background-image: none !important; opacity: 1; }
+.header-nav-item a:hover { color: var(--smsm-gold) !important; }
+
+/* "Who we are" dropdown: frosted panel that fades and drops in */
+.header-nav-folder-content {
+  border-radius: 18px !important;
+  padding: 10px !important;
+  background: rgba(251, 251, 253, .86) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .28) !important;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .35s var(--smsm-ease), transform .45s var(--smsm-ease) !important;
+}
+.header-nav-item--folder:hover .header-nav-folder-content,
+.header-nav-item--folder:focus-within .header-nav-folder-content { opacity: 1; transform: none; }
+.header-nav-folder-item a { color: var(--smsm-ink) !important; border-radius: 10px; padding: 8px 12px !important; transition: background-color .25s; }
+.header-nav-folder-item a:hover { background: rgba(128, 0, 0, .07); color: var(--smsm-red) !important; }
 
 /* ---------- Mobile menu: Apple-style staggered fade ---------- */
 .header--menu-open .header-menu-nav-item {
@@ -87,6 +118,26 @@ p, li, .header-nav-item a, .sqs-block-button-element, .sqs-button-element--prima
   text-transform: none !important;
   transition: transform .35s var(--smsm-ease), background-color .35s, box-shadow .35s !important;
 }
+/* brand colours for buttons (carried over from the old Custom CSS) */
+.sqs-block-button-element,
+.sqs-button-element--primary {
+  background-color: var(--smsm-red) !important;
+  border-color: var(--smsm-red) !important;
+  color: #fff !important;
+}
+.sqs-block-button-element:hover,
+.sqs-button-element--primary:hover {
+  background-color: var(--smsm-red-deep) !important;
+  border-color: var(--smsm-red-deep) !important;
+}
+.footer-block .sqs-block-button-element,
+.newsletter-form-button,
+[data-section-theme="dark"] .sqs-block-button-element,
+[data-section-theme="dark-bold"] .sqs-block-button-element {
+  background-color: var(--smsm-gold) !important;
+  border-color: var(--smsm-gold) !important;
+  color: #2b1500 !important;
+}
 .sqs-block-button-element:hover,
 .sqs-button-element--primary:hover,
 .sqs-button-element--secondary:hover,
@@ -108,15 +159,10 @@ a:focus-visible, button:focus-visible, .sqs-block-button-element:focus-visible {
   transition: opacity .3s;
 }
 .sqs-html-content a:hover { text-decoration: underline !important; }
+a:hover { color: var(--smsm-red); }
 [data-section-theme="dark"] .sqs-html-content a,
+[data-section-theme="dark-bold"] .sqs-html-content a,
 [data-section-theme="black"] .sqs-html-content a { color: var(--smsm-gold-hi); }
-
-/* ---------- Space: let sections breathe ---------- */
-.page-section:not(.has-background) .content-wrapper,
-.page-section .content-wrapper {
-  padding-top: clamp(64px, 9vw, 130px) !important;
-  padding-bottom: clamp(64px, 9vw, 130px) !important;
-}
 
 /* ---------- Images and cards: soft corners, slow zoom on hover ---------- */
 .fluid-image-container,
@@ -152,9 +198,9 @@ a:focus-visible, button:focus-visible, .sqs-block-button-element:focus-visible {
    simply show everything without the effect. Turned off automatically when
    the optional script is installed (it adds .smsm-js and handles every browser). */
 @supports (animation-timeline: view()) {
-  html:not(.smsm-js) .page-section .fe-block,
-  html:not(.smsm-js) .page-section .sqs-block:not(.fe-block .sqs-block),
-  html:not(.smsm-js) .page-section .list-item {
+  html:not(.smsm-js) :is(.page-section, section[data-section-theme]):not(:first-child) .fe-block,
+  html:not(.smsm-js) :is(.page-section, section[data-section-theme]):not(:first-child) .sqs-block:not(.fe-block .sqs-block),
+  html:not(.smsm-js) :is(.page-section, section[data-section-theme]):not(:first-child) .list-item {
     animation: smsm-rise linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 35%;

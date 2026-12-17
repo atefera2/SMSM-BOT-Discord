@@ -1,113 +1,114 @@
-# stmarystmoses.com: minimal red and gold redesign for Squarespace
+# stmarystmoses.com: clean maroon and gold redesign
 
-**Yes, this works on Squarespace.** About 80% of the look comes from Squarespace's own settings. Custom CSS adds the Apple-style polish, and it works on every plan. One small optional script adds the last bit of motion, and it needs a plan with Code Injection.
+A minimal, Apple-style redesign of the parish's Squarespace site. It uses the photos already on the site, keeps the existing maroon and gold, and gives every page the same look.
 
 | File | What it is | Where it goes |
 |---|---|---|
-| `preview.html` | Concept of the finished site, with the motion working. Open it in a browser. | Nowhere. It's the target look. |
-| `smsm-custom.css` | Type, frosted header, pill buttons, soft image corners, hover zooms, CSS-only scroll reveals | **Custom CSS** (any plan) |
-| `smsm-footer-injection.html` | Fade-up reveals in every browser, plus the frosted header on scroll | **Code Injection → Footer** (Core/Business plan or higher) |
+| `preview/` | The finished look, every page, with motion. Built from the live site's own text and photos. | Nowhere. It's the blueprint. |
+| `smsm-custom.css` | Site-wide styling: type, buttons, menus, dropdown, images, scroll reveals | **Custom CSS**: replace what's there (any plan) |
+| `smsm-footer-injection.html` | Fade-up reveals in every browser, plus a frosted header on scroll | **Code Injection → Footer** (Core/Business plan or higher) |
 
-> Written for **Squarespace 7.1**, the version on almost every site built since 2020. You can tell it's 7.1 if pages are edited by dragging blocks on a grid ("Fluid Engine"). On 7.0, Site Styles is laid out differently, but most of the CSS still applies.
+**Tested on the live site.** I injected both files into stmarystmoses.com in a headless browser. Results:
+- The dropdown becomes a frosted panel.
+- Fonts switch to Inter, or San Francisco on Apple devices.
+- Blocks fade up as you scroll.
+- No script errors.
+
+Custom CSS applies to **every page at once**, so subpages match automatically. The rest is a few settings and some light re-layout of each page.
 
 ---
 
-## Step 1: Site Styles (no code, about 15 minutes)
+## What the site uses today (from the live site)
 
-Open **Website → Site Styles** (the paintbrush).
+| | Today | Redesign |
+|---|---|---|
+| Maroon | `#800000` (buttons), `#5C0000` (hover) | Same |
+| Gold | `#C5972C` (accents, footer buttons) | Same |
+| Site Styles palette | Navy `#253552` accent, charcoal | Maroon / gold / white / black |
+| Fonts | Alice (headings), Work Sans (body) | Inter, or San Francisco on Apple devices; Alice kept for scripture quotes |
+| H2s | Gold underline | No underline, bigger and tighter |
+| Template | Squarespace 7.1, Fluid Engine | Same; nothing to migrate |
 
-**Colors → Edit palette**
+## Step 1: Site Styles (no code)
+
+**Website → Site Styles (paintbrush) → Colors → Edit palette**
 
 | Slot | Colour | Hex |
 |---|---|---|
 | Lightest | Apple off-white | `#FBFBFD` |
 | Light | Warm parchment | `#F5F1E8` |
-| Accent | Gold | `#C9A24F` |
-| Dark | Crimson | `#8F1D24` |
+| Accent | Gold | `#C5972C` |
+| Dark | Maroon | `#800000` |
 | Darkest | Near-black | `#1D1D1F` |
 
-If the current site already has an exact red and gold, keep those hex codes in the Accent and Dark slots. Then change the same two values at the top of `smsm-custom.css`.
+This replaces today's navy accent. That's why headings like "Join Us" currently show up dark blue.
 
-**Section themes.** Give each section one theme so the page alternates calmly:
-- Hero: **Dark** (crimson)
-- Service times, Our story, Give: **Lightest**
-- Parish life: **Light**
-- Festival: **Accent** (gold)
-- One statement section: **Darkest** (black), with a single large sentence and nothing else
+**Fonts:** Headings **Inter**, weight 600. Body **Inter**, 400. Squarespace's Inter is the fallback; Apple devices automatically get San Francisco from the CSS.
 
-**Fonts.** Headings: **Inter**, weight 600. Body: **Inter**, 400. Paragraph sizes about 1.1rem; heading 1 about 4.4rem on desktop. The CSS also swaps in Apple's San Francisco on iPhones and Macs automatically.
+**Buttons:** Shape **Pill**.
 
-**Buttons.** Shape: **Pill**. Primary: fill with the Accent or Dark colour.
+**Animations:** **None** if you install the Step 3 script. Otherwise **Fade**, **Slow**.
 
-**Spacing.** Section padding: **Large**. Max page width about 1120px.
-
-**Animations.** If you install the Step 3 script, set this to **None** (the script replaces it). If you don't, choose **Fade** at **Slow**: it's the closest built-in match.
+**Page names:** In the Pages panel, rename the pages in sentence case, because the menu shows names exactly as typed:
+- "I'M NEW" → "I'm new"
+- "WHO WE ARE" → "Who we are"
+- "CALENDAR" → "Calendar"
+- "GIVING" → "Giving"
 
 ## Step 2: Custom CSS (any plan)
 
-1. Go to **Website → Pages → scroll down → Custom Code → Custom CSS** (older dashboards: **Design → Custom CSS**).
-2. Paste in the whole of `smsm-custom.css` and click **Save**.
-
-This adds:
-- tighter, Apple-like headings
-- pill buttons that lift on hover and press in when tapped
-- rounded image corners with a slow zoom on hover
-- more breathing room between sections
-- a staggered fade-in for the mobile menu
-- scroll reveals in Chrome, Edge and Safari 26+
+**Website → Pages → Custom Code → Custom CSS.** Select everything that's there now and replace it with all of `smsm-custom.css`. The old maroon-button and gold rules are already built in, so nothing is lost.
 
 ## Step 3: Code Injection (optional, Core/Business plan or higher)
 
-1. Go to **Website → Pages → Custom Code → Code Injection**.
-2. Paste in the whole of `smsm-footer-injection.html` under **Footer**, then **Save**.
+**Website → Pages → Custom Code → Code Injection → Footer.** Paste in all of `smsm-footer-injection.html`. It switches itself off inside the editor and for visitors who have "reduce motion" turned on.
 
-This adds:
-- fade-up reveals in **every** browser, staggered within each section
-- the frosted-glass header that appears once you scroll past the first section
+## Step 4: Re-lay out each page to match the preview
 
-It switches itself off inside the editor and for visitors who have "reduce motion" turned on.
+Open the preview next to the editor and rebuild each page with the same photos. They're already in the site's image library.
 
-## Step 4: Rebuild the home page around the concept
+| Preview page | Live page | Layout in Fluid Engine |
+|---|---|---|
+| Home | `/` | **Hero:**<br>• full-bleed sanctuary photo, section theme Dark<br>• centered H1 in white<br>• 2 buttons<br>• delete the translucent white box behind the hero text<br><br>**Then, top to bottom:**<br>• one big intro sentence<br>• "Every Sunday 8:30 AM" next to the liturgy photo<br>• "Throughout the week": a List section in Carousel layout, using the 4 weekday services with photos<br>• a black statement section<br>• the Holy Family painting, full width<br>• 3 shepherd portraits<br>• Festival section, theme Accent (gold)<br>• the 4 social cards |
+| I'm new | `/im-n` | Title and lead centered; wide interior photo; 3 columns (Liturgy, After the liturgy, Sunday School), each with a photo; location band with the aerial photo |
+| A brief history | `/a-brief-history-of-smsm` | Aerial photo; 4-step timeline (2003, 2008, 2008, 2018); the history text in one narrow column |
+| Our faith | `/our-faith` | Holy Family painting; Coptic cross with caption; button to the full article |
+| The Coptic Church | `/our-vision` | Narrow reading column. The 12 sections become H2s in sentence case, without "I.", "II." |
+| Our church saints | `/our-church-saints` | Icons photo; St. Mary and St. Moses as two chapters; feast names as H3s; scripture as Quote blocks |
+| Our church priest | `/the-coptic-diocese-of-ny-ne` | Text left, Fr. Mark's portrait right; links to the Bishop and Pope pages |
+| H.G. Bishop David | `/the-coptic-pope` | Same layout as the priest page |
+| H.H. Pope Tawadros II | `/the-coptic-church` | Same layout as the priest page |
+| Calendar | `/calendar` | Announcements image in a card; the weekly service list; keep the Google Calendar embed |
+| Giving | `/donate` | Dark candles photo with the 2 Corinthians quote; two cards: Zelle (with QR code) and PayPal |
+| Contact | `/contact` | Form on the left; address, email, directions and the Colossians quote on the right |
+| Resources | `/meditations` | Coptic Reader and liturgy map cards; the storm image and meditation |
 
-Use `preview.html` as the blueprint. Every section maps to standard Squarespace blocks.
+### Rules that make it read as Apple
+- One idea per section: a headline, a line or two, at most two buttons.
+- Short headlines. A period at the end is fine ("Every Sunday.").
+- Generous empty space. Don't fill gaps.
+- Only maroon, gold, white and black. Let the photos carry the rest of the colour.
+- Photos in rounded corners (the CSS does this), large, one per section.
 
-| Concept section | Squarespace build |
-|---|---|
-| Hero: big headline, 2 buttons, church image | Section, theme Dark. Text block (Heading 1) + 2 Button blocks + Image block (a real photo of the church, ideally shot at dusk with lit windows) |
-| Service times with large "8:30 AM" | Text block (Heading 1 for "8:30 AM") + Text block with a simple list |
-| Address card + directions | Text block + Button linking to Google Maps |
-| Black statement | Section, theme Darkest, one Heading 2 sentence, nothing else |
-| 2003 + history | Text block with "2003" as Heading 1 in gold, Text block, link to /who-we-are |
-| Priest | Image block (round crop) + Text block |
-| Parish life cards | **List section → Carousel** layout, 4 items, rounded images |
-| Festival | Section, theme Accent. Text + 3 small Text blocks for the days + menu as text |
-| Give | Centered Heading 2 + one Button to /campaigns |
+## Things on the current site worth fixing while you're in there
 
-### Rules that make it look like Apple
-- **One idea per section.** One headline, one or two lines of text, one button.
-- **Big type, few words.** Headlines of 3 to 7 words. Cut anything that repeats.
-- **Lots of empty space.** Section padding Large; resist filling gaps.
-- **Only red, gold, white and black.** No other colours anywhere, including in photos' overlays.
-- **Real photos, edited consistently.** Same warm tone and brightness for every image.
-- **Buttons say what happens.** "Plan a visit", "Get directions", "Give online".
+- **Page URLs don't match their titles.** Rename the slugs, then add redirects under **Settings → Developer tools → URL mappings** so old links still work:
+  - `/the-coptic-diocese-of-ny-ne` is the priest page; suggested new slug `/our-priest`
+  - `/the-coptic-pope` is the diocese page; suggested `/our-bishop`
+  - `/the-coptic-church` is the Pope page; suggested `/our-pope`
+  - `/our-vision` is the Coptic Church article; suggested `/the-coptic-church`
+- **The Pope's visit has two dates.** The history page says September 2, 2018; the Pope page says September 17, 2018. The preview just says "September 2018".
+- **Icon Frames store:** frames B, C and D are listed at $0.00.
+- **Old pages still live:** "13th Annual Egyptian Festival Survey" (the festival is now on its 17th), the High School hub (points thermometer last updated 2022), "Excuse our dust" and an empty "Past events" page. Hide or update them.
+- **Announcements are posted as an image.** Plain text would be readable by search engines and screen readers, and easier to update.
+- The preview's festival hours and menu come from the festival's own ops config in this repo. Double-check them against the next festival before publishing.
 
 ## What Squarespace can't do natively
 
-- **"Pinned" scroll sequences** (a section stays fixed while content plays through it, as on Apple product pages). This takes custom code beyond this kit. It's possible with Code Injection, but it's fragile in the editor and on mobile. The concept uses the lighter "words light up as you scroll" effect instead, and that can be added later on request.
-- **Exact selectors.** The CSS targets Squarespace 7.1's standard class names. Templates vary a little, so if one effect doesn't show up, that selector needs a small tweak for this site.
-
-## Content still needed from the parish
-
-The concept uses only facts confirmed publicly or found in this repo:
-- name and tagline
-- address: 350 Wheatfield St
-- 8:30 AM liturgy
-- Fr. Mark Iskander
-- the 2003 founding under H.G. Bishop David
-- festival hours and menu, from `config.json`
-
-Still needed:
-- the full weekly schedule (the other rows in the preview are placeholders)
-- real descriptions of the ministries
-- photos: church exterior, interior and icons, clergy, festival
-- the exact current red and gold hex codes
+**"Pinned" scroll scenes**, where a section freezes while content plays through it, need heavier custom code and are fragile in the editor. Everything else in the preview is either built in or covered by this CSS and script:
+- page crossfades
+- the frosted header
+- fade-up reveals
+- hover zooms
+- the carousel
+- the dropdown
