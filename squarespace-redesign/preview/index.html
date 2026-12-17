@@ -206,6 +206,15 @@ blockquote{margin:1.6em 0;padding:0;font-family:var(--serif);font-size:clamp(24p
 blockquote cite{display:block;font:500 15px var(--sans);font-style:normal;color:var(--gold-lo);margin-top:12px}
 :root[data-theme=dark] blockquote cite{color:var(--gold-hi)}
 .src{font-size:14px!important;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;overflow-wrap:anywhere}
+.acc{border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-size:clamp(20px,2.4vw,26px);font-weight:500;letter-spacing:-.015em;line-height:1.2;min-height:44px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--link);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .4s var(--ease)}
+.acc details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.acc summary:hover{color:var(--link)}
+.acc-body{padding:0 0 18px}
+.acc-body>:first-child{margin-top:0}
 .toc{display:flex;gap:8px;overflow-x:auto;padding:4px 22px 10px;margin:0 -22px;scrollbar-width:none}
 .toc::-webkit-scrollbar{display:none}
 .toc button{flex:none;border:0;border-radius:980px;padding:9px 15px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font:500 14.5px var(--sans);cursor:pointer;transition:background-color .3s}
@@ -375,6 +384,12 @@ const blocks = list => list.map(b => {
   if (b.t === 'src') return `<p class="src">${b.href ? `<a href="${esc(b.href)}">${esc(b.x)}</a>` : esc(b.x)}</p>`;
   return `<p>${esc(b.x)}</p>`;
 }).join('');
+
+const accordion = list => {
+  const groups = [];
+  list.forEach(b => { if (b.t === 'h') groups.push({h: b, rest: []}); else if (groups.length) groups[groups.length - 1].rest.push(b); });
+  return groups.map((g, i) => `<details class="rv" id="${g.h.id || 's' + i}"><summary><span>${esc(g.h.x)}</span></summary><div class="acc-body">${blocks(g.rest)}</div></details>`).join('');
+};
 
 const phero = ({eyebrow, title, lede, pic, alt, center = true, extra = ''}) => `
   <section class="phero${center ? ' center' : ''}"><div class="wrap">
@@ -550,8 +565,7 @@ faith: {title: 'Our Faith', render: () => `
 'coptic-church': {title: 'The Coptic Church', render: () => `
   ${phero({eyebrow: 'The Coptic Church', title: 'Blessed is Egypt my people.', lede: esc(C.copticChurch.intro[0].x), pic: 'censers.webp', alt: 'Censers and incense smoke at the altar'})}
   <section class="article"><div class="narrow">
-    <nav class="toc" aria-label="Sections">${C.copticChurch.toc.map((t, i) => `<button data-jump="s${i}">${esc(t)}</button>`).join('')}</nav>
-    <div style="margin-top:20px">${blocks(C.copticChurch.body)}</div>
+    <div class="acc">${accordion(C.copticChurch.body)}</div>
   </div></section>
   ${next('saints', 'Next', 'Our church saints')}`},
 
